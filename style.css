@@ -560,8 +560,8 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .old-price s { white-space: nowrap; font-size: 54px; font-weight: 750; letter-spacing: -.03em; color: rgba(255, 255, 255, .55); text-decoration-thickness: 5px; text-decoration-color: #ffcf5c; }
 .old-price span { font-size: 22px; color: var(--on-cover-hi); }
 .new-price { display: flex; align-items: center; gap: 22px; margin-top: 10px; }
-.new-price b { white-space: nowrap; font-size: 100px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
-.sale { padding: 10px 20px; border-radius: 16px; background: #ffcf5c; color: #3a2300; font-size: 44px; font-weight: 800; transform: rotate(-6deg); }
+.new-price b { white-space: nowrap; font-size: 86px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.sale { padding: 8px 16px; border-radius: 14px; background: #ffcf5c; color: #3a2300; font-size: 38px; font-weight: 800; transform: rotate(-6deg); }
 .tag-note { margin-top: 14px; font-size: 28px; color: var(--on-cover); }
 .js .new-price.on .sale { animation: pop .6s var(--ease) .2s both; }
 @keyframes pop { from { transform: scale(.2) rotate(-30deg); opacity: 0; } }

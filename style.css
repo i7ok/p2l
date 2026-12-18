@@ -546,6 +546,47 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .methodist li { position: relative; padding-left: 36px; font-size: 25px; line-height: 1.35; color: var(--muted); }
 .methodist li::before { content: ""; position: absolute; left: 4px; top: .45em; width: 14px; height: 14px; border-radius: 4px; background: var(--violet); }
 
+/* ---------- Акция для ИТМО ---------- */
+.promo { display: grid; grid-template-columns: 1fr 720px; gap: 40px; align-items: center; margin-top: 40px; }
+.promo-steps { display: grid; gap: 20px; }
+.pstep { display: grid; grid-template-columns: 76px 1fr; gap: 24px; align-items: center; padding: 34px 32px; border-radius: 20px; background: #fff; border: 1px solid var(--line); }
+.pstep .k { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--violet); color: #fff; font-size: 36px; font-weight: 800; }
+.pstep h3 { font-size: 38px; margin-bottom: 6px; }
+.pstep p { font-size: 26px; color: var(--muted); }
+.tag-card { position: relative; padding: 50px 56px; border-radius: 32px; background: var(--cover); color: #fff; box-shadow: 0 40px 80px -36px rgba(64, 8, 140, .9); overflow: hidden; }
+.tag-card::after { content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+.tag-label { font-size: 22px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--on-cover-hi); }
+.old-price { margin-top: 26px; display: flex; align-items: baseline; gap: 18px; }
+.old-price s { white-space: nowrap; font-size: 54px; font-weight: 750; letter-spacing: -.03em; color: rgba(255, 255, 255, .55); text-decoration-thickness: 5px; text-decoration-color: #ffcf5c; }
+.old-price span { font-size: 22px; color: var(--on-cover-hi); }
+.new-price { display: flex; align-items: center; gap: 22px; margin-top: 10px; }
+.new-price b { white-space: nowrap; font-size: 100px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+.sale { padding: 10px 20px; border-radius: 16px; background: #ffcf5c; color: #3a2300; font-size: 44px; font-weight: 800; transform: rotate(-6deg); }
+.tag-note { margin-top: 14px; font-size: 28px; color: var(--on-cover); }
+.js .new-price.on .sale { animation: pop .6s var(--ease) .2s both; }
+@keyframes pop { from { transform: scale(.2) rotate(-30deg); opacity: 0; } }
+
+/* ---------- Стартап: услуга ---------- */
+.svc { display: grid; grid-template-columns: 640px 1fr; gap: 44px; margin-top: 16px; align-items: stretch; }
+.svc-offer { padding: 32px 36px; }
+.svc-price b { display: block; font-size: 64px; font-weight: 800; letter-spacing: -.045em; color: var(--violet); line-height: 1.05; }
+.svc-price span { font-size: 24px; color: var(--muted); }
+.svc-list { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.svc-list li { display: flex; align-items: center; gap: 18px; font-size: 27px; font-weight: 650; }
+.svc-list svg { flex: none; width: 46px; height: 46px; padding: 9px; border-radius: 12px; background: var(--violet-soft); color: var(--violet); }
+.growth { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: end; padding: 10px 0 52px; }
+.g-col { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; height: 420px; text-align: center; }
+.g-bar { position: relative; height: max(var(--h), 56px); border-radius: 16px 16px 6px 6px; background: linear-gradient(180deg, var(--violet-2), var(--violet)); transform-origin: bottom; }
+.js .g-col .g-bar { transform: scaleY(0); transition: transform .8s var(--ease); }
+.js .g-col.on .g-bar { transform: none; }
+.g-bar span { position: absolute; left: 0; right: 0; top: 12px; color: #fff; font-size: 40px; font-weight: 800; letter-spacing: -.03em; }
+.g-col b { margin-top: 14px; font-size: 25px; }
+.g-col small { margin-top: 4px; font-size: 19px; color: var(--muted); }
+.g-col:first-child .g-bar { background: var(--violet-mid); }
+.g-col:first-child .g-bar span { color: var(--violet); top: 8px; font-size: 32px; }
+.g-caption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; font-size: 19px; color: var(--dim); text-align: center; }
+.svc + .punch { margin-top: 28px; font-size: 32px; }
+
 /* ---------- План ---------- */
 .road { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; margin-top: 150px; }
 .road::before { content: ""; position: absolute; left: 40px; right: 40px; top: 37px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--violet), var(--violet-mid)); }

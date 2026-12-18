@@ -7,7 +7,7 @@
 <meta name="description" content="Play2Learn: обучение через создание образовательных игр. Философия, метод, продукт и финансовая модель.">
 <meta name="theme-color" content="#6008c4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236008c4'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' fill='white' text-anchor='middle'%3EP2L%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -32,6 +32,7 @@
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M10 11l2 2 3-3"/></symbol>
   <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.5 5 4.2 0 1.1-1.1 1.9-2.5 1.9-1 0-2-.4-2.5-1.2M12 6.5V8M12 16v1.5"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
 </svg>
@@ -42,7 +43,7 @@
     <small>Питч для ИТМО · 3 минуты</small>
   </a>
   <nav id="nav"></nav>
-  <a class="alt-link" href="index.html">Полная версия, 20 слайдов →</a>
+  <a class="alt-link" href="index.html">Полная версия, 21 слайд →</a>
   <div class="keys"><kbd>←</kbd> <kbd>→</kbd> шаги · <kbd>F</kbd> весь экран<br><kbd>N</kbd> речь · <kbd>M</kbd> меню</div>
 </aside>
 
@@ -166,16 +167,116 @@
   </aside>
 </section>
 
+<section class="slide" data-title="Акция для ИТМО">
+  <div class="eyebrow">Специальное предложение</div>
+  <h2>Только для ИТМО — первого партнёра</h2>
+  <div class="promo">
+    <div class="promo-steps">
+      <div class="pstep" data-step="1"><span class="k">1</span><div><h3>Пилот по себестоимости</h3><p>Семестр за 1 330 000 ₽ — только расходы, без наценки</p></div></div>
+      <div class="pstep" data-step="3"><span class="k">2</span><div><h3>Скидка 50% навсегда</h3><p>На все следующие годы услуги</p></div></div>
+      <div class="pstep" data-step="4"><span class="k">3</span><div><h3>ИТМО — первый партнёр</h3><p>Игры студентов ИТМО — витрина услуги для других вузов</p></div></div>
+    </div>
+    <div class="tag-card" data-step="2">
+      <div class="tag-label">Год услуги после пилота</div>
+      <div class="old-price"><s>1 200 000 ₽</s><span>для других вузов</span></div>
+      <div class="new-price" data-step="3"><b>600 000 ₽</b><span class="sale">−50%</span></div>
+      <div class="tag-note" data-step="3">для ИТМО — каждый год</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>≈ 25 секунд.</p>
+    <p>Для ИТМО — специальное предложение, как для первого партнёра.</p>
+    <p>[→] Пилот — по себестоимости, без наценки.</p>
+    <p>[→] Дальше услуга для других вузов будет стоить 1 миллион 200 тысяч в год.</p>
+    <p>[→] Для ИТМО — скидка 50% навсегда: 600 тысяч в год.</p>
+    <p>[→] А игры студентов ИТМО станут витриной услуги для других вузов.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Стартап: услуга для вузов">
+  <div class="eyebrow">Перспектива</div>
+  <h2>Дальше — стартап: услуга для вузов</h2>
+  <div class="svc">
+    <div class="card svc-offer" data-step="1">
+      <div class="svc-price"><b>1 200 000 ₽</b><span>в год за вуз — услуга под ключ</span></div>
+      <ul class="svc-list">
+        <li><svg class="i"><use href="#i-ai"/></svg>ИИ-места для команд студентов</li>
+        <li><svg class="i"><use href="#i-server"/></svg>Платформа и серверы</li>
+        <li><svg class="i"><use href="#i-folder"/></svg>Методика и материалы</li>
+        <li><svg class="i"><use href="#i-teacher"/></svg>Обучение преподавателей</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Методист-тестировщик на сопровождении</li>
+      </ul>
+    </div>
+    <div class="growth">
+      <div class="g-col" data-step="2" style="--h:6%"><div class="g-bar"><span>1</span></div><b>Пилот ИТМО</b><small>6 мес · 1 человек</small></div>
+      <div class="g-col" data-step="3" style="--h:25%"><div class="g-bar"><span>12</span></div><b>2-е полугодие</b><small>3 человека · сервер</small></div>
+      <div class="g-col" data-step="4" style="--h:75%"><div class="g-bar"><span>36</span></div><b>2-й год</b><small>6 человек</small></div>
+      <div class="g-col" data-step="5" style="--h:100%"><div class="g-bar"><span>48</span></div><b>3-й год</b><small>9 человек</small></div>
+      <p class="g-caption">новых вузов за период · команда: методисты-тестировщики, разработчики, продажи</p>
+    </div>
+  </div>
+  <p class="punch" data-step="6">Растём быстро: через 3 года ИИ-инструменты будут другими — выигрывает тот, кто успел первым.</p>
+  <aside class="notes">
+    <p>≈ 30 секунд.</p>
+    <p>[→] После пилота это стартап: услуга для вузов под ключ — ИИ-места для команд, платформа и серверы, методика, обучение преподавателей.</p>
+    <p>[→ ×4] Растём быстро: 12 вузов во втором полугодии, 36 во второй год, 48 в третий. Команда — с одного человека до девяти.</p>
+    <p>[→] Быстро — потому что через три года ИИ-инструменты будут другими, и выиграет тот, кто успел первым.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Окупаемость">
+  <div class="eyebrow">Перспектива</div>
+  <h2>Окупаемость <span class="badge">стартап-сценарий · 3 года</span></h2>
+  <div class="kpis" data-step="1">
+    <div class="kpi"><b>8-й месяц</b><span>окупаемость: первые 6 — пилот в ИТМО</span></div>
+    <div class="kpi"><b>≈ 0,4 млн ₽</b><span>стартовые деньги сверх пилота</span></div>
+    <div class="kpi"><b>1,2 млн ₽</b><span>год услуги для вуза</span></div>
+    <div class="kpi"><b>79 вузов</b><span>с услугой к концу 3-го года</span></div>
+  </div>
+  <div class="fin">
+    <div class="card chart-card" data-step="2">
+      <div class="t">Деньги нарастающим итогом, 3 года<small>по месяцам</small></div>
+      <svg id="cash" role="img" aria-label="График: приход нарастающим итогом обгоняет расходы на 8-м месяце; за 3 года приход около 148 млн рублей, расходы около 96 млн рублей."></svg>
+    </div>
+    <div class="side-fin" data-step="3">
+      <div class="card">
+        <h3>Расходы за 3 года — 96 млн ₽</h3>
+        <div class="stack"><i class="c1" style="width:44%"></i><i class="c2" style="width:38.9%"></i><i class="c3" style="width:6.9%"></i><i class="c4" style="width:10.2%"></i></div>
+        <div class="stack-legend">
+          <div><i class="c1"></i><span>Команда: до 9 человек</span><b>42,2 млн</b></div>
+          <div><i class="c2"></i><span>Серверы и ИИ-места для вузов</span><b>37,4 млн</b></div>
+          <div><i class="c3"></i><span>Продвижение</span><b>6,6 млн</b></div>
+          <div><i class="c4"></i><span>Прочее и резерв 10%</span><b>9,9 млн</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Вузы платят за год вперёд</b> — деньги приходят раньше расходов</li>
+          <li><b>Продление — 70%</b> договоров в год</li>
+          <li><b>Если продажи вдвое медленнее</b> — окупаемость на 19-м месяце</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="caveat">Расчёт по допущениям стартап-сценария (README), а не продажи. Зарплаты: методист-тестировщик 150 тыс., разработчик 200 тыс., продажи 120 тыс. ₽ на руки + 30%.</p>
+  <aside class="notes">
+    <p>≈ 25 секунд.</p>
+    <p>[→] Вузы платят за год вперёд, поэтому окупаемость — 8-й месяц, а сверх пилота нужно около 400 тысяч рублей.</p>
+    <p>[→] За три года главные расходы — команда и ИИ-места для студентов.</p>
+    <p>[→] Главный риск — скорость продаж: если продавать вдвое медленнее, окупаемость — 19-й месяц.</p>
+  </aside>
+</section>
+
 <section class="slide theme-cover finale" data-title="Предложение">
   <div class="eyebrow">Предложение</div>
   <p class="mission">Мы не просто готовим людей к существующим рабочим местам.</p>
   <h1>Мы создаём поколение творцов.</h1>
-  <p class="sub" data-step="1">Предлагаем: <b>пилот на один семестр — 1 330 000 ₽</b></p>
+  <p class="sub" data-step="1">Предлагаем: <b>пилот на один семестр — 1 330 000 ₽</b>, дальше −50% навсегда</p>
   <p class="meta"><b>Play2Learn</b> — образование на опережение · полная версия: i7ok.github.io/p2l</p>
   <aside class="notes">
     <p>≈ 15 секунд.</p>
     <p>Мы не просто готовим людей к существующим рабочим местам — мы создаём поколение творцов.</p>
-    <p>[→] Предлагаем запустить пилот на один семестр. Полная версия презентации — по ссылке на слайде. Спасибо!</p>
+    <p>[→] Предлагаем начать с пилота на один семестр, а дальше для ИТМО — минус 50% навсегда. Полная версия презентации — по ссылке на слайде. Спасибо!</p>
   </aside>
 </section>
 
@@ -192,6 +293,8 @@
 <div class="notes-panel" hidden></div>
 </main>
 
+<script src="js/finance-data.js?v=2"></script>
+<script src="js/finance-chart.js?v=5"></script>
 <script src="js/deck.js?v=3"></script>
 </body>
 </html>

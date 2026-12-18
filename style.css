@@ -436,23 +436,6 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .scope .card h3 { font-size: 28px; }
 .scope .later { border-style: dashed; }
 
-/* ---------- 14. Бизнес-модель ---------- */
-.bm { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; margin-top: 30px; }
-.offer { display: flex; flex-direction: column; gap: 16px; padding: 34px 40px; }
-.offer .price { font-size: 26px; color: var(--muted); }
-.offer ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-.offer h3 { font-size: 42px; }
-.offer li { position: relative; padding-left: 40px; font-size: 33px; font-weight: 650; }
-.offer li::before { content: ""; position: absolute; left: 4px; top: .42em; width: 16px; height: 16px; border-radius: 4px; background: var(--violet); }
-.renew { display: flex; align-items: center; gap: 20px; margin-top: 18px; padding: 24px 28px; border-radius: 16px; background: var(--violet-soft); font-size: 27px; line-height: 1.35; color: var(--muted); }
-.renew svg { flex: none; width: 54px; height: 54px; color: var(--violet); }
-.renew b { color: var(--ink); }
-.compare { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
-.compare th { padding: 16px 26px; background: var(--violet-soft); color: var(--violet); font-size: 18px; letter-spacing: .1em; text-align: left; text-transform: uppercase; }
-.compare td { padding: 26px 28px; border-top: 1px solid var(--line); font-size: 29px; line-height: 1.3; color: var(--muted); vertical-align: top; }
-.compare td:first-child { font-weight: 700; color: var(--ink); width: 44%; }
-.compare tr.us td { background: var(--violet); color: #fff; font-weight: 700; }
-
 /* ---------- 15. Финансы ---------- */
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 24px; }
 .kpi { padding: 20px 26px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
@@ -485,7 +468,58 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 21px; line-height: 1.35; color: var(--muted); }
 .facts b { color: var(--ink); }
 
-/* ---------- 16. Дорожная карта ---------- */
+/* ---------- Польза для ИТМО ---------- */
+.st.fact { background: var(--good-bg); color: var(--good); }
+.st.hyp { background: #fff3d6; color: #7a5200; }
+.st.plan { background: var(--violet-soft); color: var(--violet); }
+.benefits .st, .gain .st { display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 99px; font-size: 16px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+.benefits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 20px; }
+.benefit { display: grid; grid-template-columns: 96px 1fr; gap: 28px; align-items: start; padding: 34px 38px; border-radius: 22px; background: #fff; border: 1px solid var(--line); }
+.benefit .ic, .gain .ic, .methodist .ic { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 22px; background: var(--violet-soft); color: var(--violet); }
+.benefit .ic svg, .gain .ic svg, .methodist .ic svg { width: 54px; height: 54px; }
+.benefit h3 { font-size: 38px; margin-bottom: 10px; }
+.benefit p { font-size: 26px; line-height: 1.38; color: var(--muted); }
+.benefit.main { background: var(--violet); border-color: var(--violet); color: #fff; box-shadow: 0 30px 60px -30px rgba(64, 8, 140, .7); }
+.benefit.main p { color: var(--on-cover); }
+.benefit.main .ic { background: rgba(255, 255, 255, .16); color: #fff; }
+.benefit.main .st.fact { background: #fff; color: var(--good); }
+.gains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 30px; }
+.gain { padding: 40px 38px; }
+.gain .ic { margin-bottom: 26px; }
+.gain h3 { font-size: 40px; margin-bottom: 14px; }
+.gain p { font-size: 28px; }
+
+.gems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gems figure { position: relative; margin: 0; overflow: hidden; border-radius: 18px; background: #2a1a40; box-shadow: 0 20px 44px -26px rgba(33, 21, 51, .6); }
+.gems img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+.gems figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 22px 14px; background: linear-gradient(transparent, rgba(20, 8, 40, .85)); color: #fff; font-size: 24px; font-weight: 750; letter-spacing: -.01em; }
+.gems-line { margin-top: 30px; font-size: 40px; line-height: 1.2; font-weight: 750; letter-spacing: -.025em; }
+.muted-t { color: var(--dim); }
+
+/* ---------- Вложения ---------- */
+.budget { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 10px; }
+.budget-card { padding: 30px 36px; }
+.total { display: flex; align-items: baseline; gap: 20px; margin-bottom: 18px; }
+.total b { font-size: 76px; font-weight: 800; letter-spacing: -.045em; color: var(--violet); }
+.total span { font-size: 26px; color: var(--muted); }
+.budget .stack { height: 30px; }
+.lines { width: 100%; margin-top: 16px; border-collapse: collapse; }
+.lines td { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 25px; color: var(--muted); }
+.lines td:last-child { text-align: right; font-weight: 750; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lines i { display: inline-block; width: 16px; height: 16px; margin-right: 12px; border-radius: 4px; vertical-align: -1px; }
+.lines tr:first-child td { color: var(--ink); font-weight: 700; }
+.without { margin-top: 18px; padding: 14px 20px; border-radius: 12px; background: var(--violet-soft); font-size: 26px; color: var(--muted); }
+.without b { color: var(--violet); }
+.c5 { background: #8d7fa3; } .c6 { background: #e2dbea; }
+.methodist { padding: 34px 40px; }
+.methodist .ic { float: right; width: 84px; height: 84px; }
+.methodist h3 { font-size: 40px; margin-bottom: 14px; }
+.methodist .why { font-size: 26px; line-height: 1.38; color: var(--ink); font-weight: 600; margin-bottom: 18px; max-width: 640px; }
+.methodist ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.methodist li { position: relative; padding-left: 36px; font-size: 25px; line-height: 1.35; color: var(--muted); }
+.methodist li::before { content: ""; position: absolute; left: 4px; top: .45em; width: 14px; height: 14px; border-radius: 4px; background: var(--violet); }
+
+/* ---------- План ---------- */
 .road { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; margin-top: 150px; }
 .road::before { content: ""; position: absolute; left: 40px; right: 40px; top: 37px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--violet), var(--violet-mid)); }
 .milestone { position: relative; padding-top: 120px; }

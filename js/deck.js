@@ -1,0 +1,207 @@
+/* Навигация презентации.
+ * Слайды — <section class="slide" data-act="I" data-title="...">. Меню слева строится из них само.
+ * Шаги: элементы с data-step="k" появляются по «Далее» (→, пробел); после последнего шага «Далее»
+ * переключает слайд. Заметки к слайду — <aside class="notes">, показываются по N.
+ * Адрес #5 открывает пятый слайд. Работает из файла (file://) без сервера. */
+(() => {
+  'use strict';
+
+  const W = 1920, H = 1080;
+  document.documentElement.classList.add('js');
+
+  const stage = document.querySelector('.stage');
+  const viewport = document.querySelector('.viewport');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.querySelector('.counter');
+  const bar = document.querySelector('.progress i');
+  const nav = document.getElementById('nav');
+  const notesPanel = document.querySelector('.notes-panel');
+  const btn = id => document.getElementById(id);
+  const baseTitle = document.title;
+  const ACTS = {
+    I: 'Будущее образования',
+    II: 'Новая образовательная философия',
+    III: 'От философии к практике',
+    IV: 'Масштабирование будущего'
+  };
+  let current = -1;
+  let step = 0;
+
+  const clean = el => el.textContent.replace(/\s+/g, ' ').trim();
+  const info = slides.map((s, i) => ({
+    title: s.dataset.title || clean(s.querySelector('h1, h2')) || 'Слайд ' + (i + 1),
+    act: s.dataset.act || '',
+    steps: Array.from(s.querySelectorAll('[data-step]')).reduce((m, el) => Math.max(m, parseInt(el.dataset.step, 10) || 0), 0),
+    notes: Array.from(s.querySelectorAll('aside.notes p')).map(clean)
+  }));
+
+  // ---------- Меню ----------
+  const links = [];
+  let lastAct = null;
+  info.forEach((sl, i) => {
+    if (sl.act && sl.act !== lastAct) {
+      const label = document.createElement('div');
+      label.className = 'act-label';
+      label.innerHTML = '<b>Акт ' + sl.act + '</b> · ' + (ACTS[sl.act] || '');
+      nav.appendChild(label);
+      lastAct = sl.act;
+    }
+    const a = document.createElement('a');
+    a.href = '#' + (i + 1);
+    a.innerHTML = '<i>' + String(i + 1).padStart(2, '0') + '</i><span></span>';
+    a.querySelector('span').textContent = sl.title;
+    a.addEventListener('click', e => { e.preventDefault(); go(i, 0); document.body.classList.remove('nav-open'); syncMenuBtn(); a.blur(); });
+    nav.appendChild(a);
+    links.push(a);
+  });
+
+  // ---------- Масштаб ----------
+  function fit() {
+    const s = Math.min(viewport.clientWidth / W, viewport.clientHeight / H);
+    stage.style.setProperty('--s', s);
+  }
+
+  // ---------- Порядок появления при входе на слайд ----------
+  const ENTRY = '.eyebrow, h1, h2, .lead, .cover .sub, .cover .meta, .finale .mission, .finale .sub';
+  slides.forEach(sl => {
+    let i = 0;
+    sl.querySelectorAll(ENTRY).forEach(el => {
+      if (el.closest('[data-step]')) return;
+      el.setAttribute('data-in', '');
+      el.style.setProperty('--i', i++);
+    });
+  });
+
+  function applySteps(slide, s) {
+    slide.querySelectorAll('[data-step]').forEach(el => {
+      el.classList.toggle('on', (parseInt(el.dataset.step, 10) || 0) <= s);
+    });
+  }
+
+  function renderNotes() {
+    if (notesPanel.hidden) return;
+    notesPanel.textContent = '';
+    const h = document.createElement('h4');
+    h.textContent = 'Речь · слайд ' + (current + 1) + (info[current].steps ? ' · шаг ' + step + '/' + info[current].steps : '');
+    notesPanel.appendChild(h);
+    (info[current].notes.length ? info[current].notes : ['Нет заметок.']).forEach(t => {
+      const p = document.createElement('p');
+      p.textContent = t;
+      notesPanel.appendChild(p);
+    });
+  }
+
+  function go(n, s) {
+    n = Math.min(Math.max(Number(n) || 0, 0), slides.length - 1);
+    s = Math.min(Math.max(Number(s) || 0, 0), info[n].steps);
+    if (n === current && s === step) return;
+    if (n !== current) {
+      if (current >= 0) {
+        slides[current].classList.remove('active');
+        slides[current].setAttribute('aria-hidden', 'true');
+      }
+      current = n;
+      slides[n].classList.add('active');
+      slides[n].removeAttribute('aria-hidden');
+      links.forEach((a, i) => a.setAttribute('aria-current', String(i === n)));
+      links[n].scrollIntoView({ block: 'nearest' });
+      counter.textContent = (n + 1) + '/' + slides.length;
+      bar.style.width = ((n + 1) / slides.length * 100) + '%';
+      const hash = '#' + (n + 1);
+      if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
+      document.title = info[n].title + ' · ' + baseTitle;
+      document.dispatchEvent(new CustomEvent('slidechange', { detail: { index: n, slide: slides[n] } }));
+    }
+    step = s;
+    applySteps(slides[current], step);
+    btn('prev').disabled = current === 0 && step === 0;
+    btn('next').disabled = current === slides.length - 1 && step === info[current].steps;
+    renderNotes();
+  }
+
+  const next = () => step < info[current].steps ? go(current, step + 1) : go(current + 1, 0);
+  const prev = () => step > 0 ? go(current, step - 1) : (current > 0 ? go(current - 1, info[current - 1].steps) : null);
+
+  function toggleNotes() {
+    notesPanel.hidden = !notesPanel.hidden;
+    btn('notes').setAttribute('aria-pressed', String(!notesPanel.hidden));
+    renderNotes();
+  }
+  const narrow = matchMedia('(max-width: 1000px)');
+  const menuShown = () => narrow.matches ? document.body.classList.contains('nav-open') : !document.body.classList.contains('nav-hidden');
+  const syncMenuBtn = () => btn('menu').setAttribute('aria-pressed', String(menuShown()));
+  function toggleMenu() {
+    document.body.classList.toggle(narrow.matches ? 'nav-open' : 'nav-hidden');
+    syncMenuBtn();
+  }
+  function toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  }
+
+  // В полноэкранном режиме меню прячется, после выхода — возвращается как было
+  let menuBeforeFs = null;
+  document.addEventListener('fullscreenchange', () => {
+    const fs = !!document.fullscreenElement;
+    btn('fullscreen').setAttribute('aria-pressed', String(fs));
+    if (fs) { menuBeforeFs = document.body.classList.contains('nav-hidden'); document.body.classList.add('nav-hidden'); }
+    else if (menuBeforeFs !== null) { document.body.classList.toggle('nav-hidden', menuBeforeFs); menuBeforeFs = null; }
+    syncMenuBtn();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
+        e.preventDefault(); e.shiftKey && e.key === ' ' ? prev() : next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); go(0, 0); break;
+      case 'End': e.preventDefault(); go(slides.length - 1, 0); break;
+      case 'f': case 'F': case 'а': case 'А': toggleFullscreen(); break;
+      case 'n': case 'N': case 'т': case 'Т': toggleNotes(); break;
+      case 'm': case 'M': case 'ь': case 'Ь': toggleMenu(); break;
+      case 'Escape': document.body.classList.remove('nav-open'); syncMenuBtn(); break;
+    }
+  });
+
+  // Свайп на тачскринах
+  let tx = null, ty = null;
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || e.target.closest('.side')) { tx = null; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    tx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) dx < 0 ? next() : prev();
+  }, { passive: true });
+
+  const click = fn => e => { fn(); e.currentTarget.blur(); };
+  btn('prev').addEventListener('click', click(prev));
+  btn('next').addEventListener('click', click(next));
+  btn('notes').addEventListener('click', click(toggleNotes));
+  btn('fullscreen').addEventListener('click', click(toggleFullscreen));
+  btn('menu').addEventListener('click', click(toggleMenu));
+  // На телефоне меню закрывается касанием по сцене
+  document.querySelector('.main').addEventListener('click', e => {
+    if (document.body.classList.contains('nav-open') && !e.target.closest('#menu')) {
+      document.body.classList.remove('nav-open');
+      syncMenuBtn();
+    }
+  });
+
+  // Пересчитать масштаб, когда меню открылось или закрылось (ширина сцены меняется плавно)
+  new ResizeObserver(fit).observe(viewport);
+  window.addEventListener('hashchange', () => {
+    const m = location.hash.match(/(\d+)/);
+    if (m) go(parseInt(m[1], 10) - 1, 0);
+  });
+  slides.forEach(s => s.setAttribute('aria-hidden', 'true'));
+  narrow.addEventListener('change', syncMenuBtn);
+  syncMenuBtn();
+  fit();
+  const m = location.hash.match(/(\d+)/);
+  go(m ? parseInt(m[1], 10) - 1 : 0, 0);
+})();

@@ -587,6 +587,34 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .g-caption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; font-size: 19px; color: var(--dim); text-align: center; }
 .svc + .punch { margin-top: 28px; font-size: 32px; }
 
+/* ---------- Расходы ---------- */
+.costs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 10px; }
+.costs .card { padding: 24px 30px; }
+.costs .t { font-size: 24px; font-weight: 750; margin-bottom: 14px; }
+.ybars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: end; height: 440px; padding: 0 10px; border-bottom: 2px solid var(--line); }
+.yg { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; height: 100%; }
+.yg b { position: absolute; left: 0; right: 0; bottom: -40px; text-align: center; font-size: 22px; }
+.ycol { position: relative; display: flex; flex-direction: column-reverse; border-radius: 8px 8px 0 0; transform-origin: bottom; }
+.ycol i { display: block; }
+.ycol.exp i:last-of-type { border-radius: 8px 8px 0 0; }
+.ycol.inc { background: repeating-linear-gradient(135deg, rgba(96, 8, 196, .16) 0 8px, rgba(96, 8, 196, .07) 8px 16px); border: 2px solid var(--violet); border-bottom: 0; }
+.ycol em { position: absolute; left: 0; right: 0; top: -34px; text-align: center; font-style: normal; font-size: 24px; font-weight: 800; color: var(--ink); }
+.ycol.inc em { color: var(--violet); }
+.js .ychart .ycol { transform: scaleY(0); transition: transform .9s var(--ease); }
+.js .ychart.on .ycol { transform: none; }
+.js .ychart.on .ycol.inc { transition-delay: .25s; }
+.ylegend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 52px; font-size: 18px; color: var(--muted); }
+.ylegend i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; vertical-align: -1px; }
+.inc-key { border: 2px solid var(--violet); background: rgba(96, 8, 196, .12); }
+.pbar { display: flex; height: 44px; overflow: hidden; border-radius: 10px; margin-bottom: 8px; }
+.pbar i { display: block; height: 100%; transform-origin: left; }
+.js .per-sem .pbar i { transform: scaleX(0); transition: transform .8s var(--ease); }
+.js .per-sem.on .pbar i { transform: none; }
+.tax { background: #ffcf5c; }
+.profit { background: repeating-linear-gradient(135deg, #2f9d6a 0 10px, #36ad76 10px 20px); }
+.per-sem .lines td { font-size: 22px; }
+.per-sem .small { margin-top: 12px; font-size: 18px; }
+
 /* ---------- План ---------- */
 .road { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; margin-top: 150px; }
 .road::before { content: ""; position: absolute; left: 40px; right: 40px; top: 37px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--violet), var(--violet-mid)); }

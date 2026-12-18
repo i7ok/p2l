@@ -496,6 +496,31 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .gems-line { margin-top: 30px; font-size: 40px; line-height: 1.2; font-weight: 750; letter-spacing: -.025em; }
 .muted-t { color: var(--dim); }
 
+.benefits.roomy { margin-top: 34px; gap: 28px; }
+.benefits.roomy .benefit { min-height: 300px; padding: 44px 42px; align-items: center; }
+.benefits.roomy h3 { font-size: 44px; }
+.benefits.roomy p { font-size: 29px; }
+.gems.eight { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.gems.eight figcaption { font-size: 21px; padding: 34px 18px 12px; }
+
+/* ---------- Короткая версия: титул с контрастом задания ---------- */
+.hook h1 { font-size: 78px; max-width: 1500px; }
+.hook .task-pair { margin-top: 48px; grid-template-columns: 1fr 100px 1.25fr; }
+.hook .task { padding: 28px 34px; }
+.hook .task q { font-size: 38px; }
+.hook .task.before { background: rgba(255, 255, 255, .08); border: 2px dashed rgba(255, 255, 255, .4); color: var(--on-cover); }
+.hook .task.before .tag { color: var(--on-cover-hi); }
+.hook .task.after { background: #fff; color: var(--violet); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .5); }
+.hook .task.after .tag { color: var(--violet-2); }
+.hook .task-pair .arrow { color: #fff; }
+.hook .big-line { margin-top: 36px; font-size: 46px; color: #fff; }
+.hook .big-line .hi { color: var(--on-cover-hi); }
+.finale .meta { position: absolute; left: 120px; bottom: 64px; font-size: 24px; color: var(--on-cover); }
+.finale .meta b { color: #fff; }
+.finale .sub b { color: #fff; }
+.alt-link { display: block; margin: 0 24px 10px; padding: 8px 12px; border-radius: 9px; background: var(--violet-soft); color: var(--violet); font-size: 13.5px; font-weight: 700; text-decoration: none; }
+.alt-link:hover { background: var(--violet-mid); }
+
 /* ---------- Вложения ---------- */
 .budget { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 10px; }
 .budget-card { padding: 30px 36px; }

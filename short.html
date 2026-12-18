@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play2Learn — питч на 3 минуты</title>
+<meta name="description" content="Play2Learn: обучение через создание образовательных игр. Философия, метод, продукт и финансовая модель.">
+<meta name="theme-color" content="#6008c4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236008c4'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' fill='white' text-anchor='middle'%3EP2L%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+
+<!-- Пиктограммы -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11l2 2 4-4"/></symbol>
+  <symbol id="i-system" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></symbol>
+  <symbol id="i-adapt" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M16 9h4a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-4-3h-3"/></symbol>
+  <symbol id="i-peak" viewBox="0 0 24 24"><path d="M2 20l7-11 4 6 3-4 6 9z"/><path d="M9 9V3l4 2-4 2"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-uni" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5H3zM5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18M4 17h16"/></symbol>
+  <symbol id="i-teacher" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><path d="M2 21v-3a5 5 0 0 1 8.5-3.5L14 11M11 3h10v10h-7"/></symbol>
+  <symbol id="i-student" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 2.8v4.4h-4.4"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 3.9 4.9l-.9 4A2.6 2.6 0 0 1 16.4 18L14 15h-4l-2.4 3A2.6 2.6 0 0 1 3 16.9l-.9-4A4 4 0 0 1 6 8z"/><path d="M7 11v3M5.5 12.5h3M16 11.5h.01M18 13.5h.01"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M10 11l2 2 3-3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.5 5 4.2 0 1.1-1.1 1.9-2.5 1.9-1 0-2-.4-2.5-1.2M12 6.5V8M12 16v1.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+
+<aside class="side" aria-label="Разделы презентации">
+  <a class="side-head" href="#1">
+    <div class="wordmark">Play<span>2</span>Learn</div>
+    <small>Питч для ИТМО · 3 минуты</small>
+  </a>
+  <nav id="nav"></nav>
+  <a class="alt-link" href="index.html">Полная версия, 20 слайдов →</a>
+  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> шаги · <kbd>F</kbd> весь экран<br><kbd>N</kbd> речь · <kbd>M</kbd> меню</div>
+</aside>
+
+<main class="main">
+<div class="viewport">
+<div class="stage">
+  <div class="brand"><img src="assets/itmo-white.png" alt="ИТМО" width="1040" height="410"></div>
+  <div class="counter" aria-live="polite"></div>
+
+<section class="slide theme-cover cover hook" data-title="Идея">
+  <div class="eyebrow">Play2Learn · предложение для ИТМО</div>
+  <h1>Будущее нельзя выучить по учебнику. <span>Но можно научиться его создавать.</span></h1>
+  <div class="task-pair" data-step="1">
+    <div class="task before"><div class="tag">Обычно</div><q>Решите задачу симплекс-методом</q></div>
+    <div class="arrow"><svg class="i"><use href="#i-arrow"/></svg></div>
+    <div class="task after"><div class="tag">Play2Learn</div><q>Создайте игру, которая научит других симплекс-методу</q></div>
+  </div>
+  <p class="big-line" data-step="2">Одна цель — <span class="hi">бесконечное количество творческих решений.</span></p>
+  <p class="meta"><b>Илья Савенок</b> · ИТМО, Школа разработки видеоигр</p>
+  <aside class="notes">
+    <p>≈ 25 секунд.</p>
+    <p>Здравствуйте! Я Илья Савенок, Школа разработки видеоигр ИТМО. Будущее нельзя выучить по учебнику, но можно научиться его создавать.</p>
+    <p>[→] Обычное задание звучит так: «Решите задачу симплекс-методом». Мы даём другое: «Создайте игру, которая научит других симплекс-методу». Чтобы научить другого, нужно разобраться самому.</p>
+    <p>[→] Одна цель — бесконечное количество творческих решений.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Это уже работает">
+  <div class="eyebrow">Доказательство</div>
+  <h2>Это уже работает</h2>
+  <div class="stats">
+    <div class="stat"><b>11</b>проектов студентов</div>
+    <div class="stat"><b>10</b>мини-игр</div>
+    <div class="stat"><b>6</b>релизов</div>
+    <div class="stat site"><a href="https://i7ok.github.io/play2learn/" target="_blank" rel="noopener">i7ok.github.io/play2learn</a></div>
+  </div>
+  <div class="gems eight" data-step="1">
+    <figure><img src="assets/projects/predel-glubiny.jpg" alt="Титульный арт игры «Предел глубины»"><figcaption>Предел глубины</figcaption></figure>
+    <figure><img src="assets/projects/iznanka-zatmeniya.jpg" alt="Заставка игры «Изнанка затмения»: вышитый лунный мотылёк"><figcaption>Изнанка затмения</figcaption></figure>
+    <figure><img src="assets/projects/optima.jpg" alt="Заставка игры «ОПТИМА // ТЕТИС-7»: пиксельная мастерская"><figcaption>ОПТИМА // ТЕТИС-7</figcaption></figure>
+    <figure><img src="assets/projects/posledniy-seans.jpg" alt="Изометрическая карта района из игры «Последний сеанс»"><figcaption>Последний сеанс</figcaption></figure>
+    <figure><img src="assets/projects/teplitsa.jpg" alt="Экран игры «Теплица»: грядки и панель полива"><figcaption>Теплица</figcaption></figure>
+    <figure><img src="assets/projects/ashen-depths.jpg" alt="Иллюстрация из GDD «ASHEN DEPTHS»: пиксельный бой с боссом"><figcaption>ASHEN DEPTHS</figcaption></figure>
+    <figure><img src="assets/projects/eden-lost-islands.jpg" alt="Художественный концепт «EDEN: Lost Islands»"><figcaption>EDEN: Lost Islands</figcaption></figure>
+    <figure><img src="assets/projects/poslednyaya-liniya.jpg" alt="Карта посёлка из игры «Последняя линия»"><figcaption>Последняя линия</figcaption></figure>
+  </div>
+  <p class="gems-line" data-step="2">Типовая задача показывает, <span class="muted-t">кто решил</span>. Игра показывает, <span class="hi">кто умеет создавать</span>.</p>
+  <aside class="notes">
+    <p>≈ 40 секунд.</p>
+    <p>Это уже работает. В этом семестре на курсе, где студенты превращают алгоритмы оптимизации в игры, — 11 проектов, 10 мини-игр, 6 игр дошли до релиза.</p>
+    <p>[→] Посмотрите на обложки: всё это сделали сами студенты.</p>
+    <p>[→] Типовая задача показывает, кто решил. Игра показывает, кто умеет создавать. Так мы находим «гемы» — творческих студентов, которых в контрольной не видно.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Что получает ИТМО">
+  <div class="eyebrow">Польза</div>
+  <h2>Что получает ИТМО</h2>
+  <div class="benefits roomy">
+    <div class="benefit main" data-step="1">
+      <span class="ic"><svg class="i"><use href="#i-game"/></svg></span>
+      <div><span class="st fact">уже есть</span><h3>Игры для игровых событий ИТМО</h3><p>Каждый поток — новые студенческие игры. Этот семестр: 11 проектов, 6 релизов.</p></div>
+    </div>
+    <div class="benefit" data-step="2">
+      <span class="ic"><svg class="i"><use href="#i-bulb"/></svg></span>
+      <div><span class="st fact">уже видно</span><h3>Творческие таланты</h3><p>Игра показывает, кого стоит развивать дальше.</p></div>
+    </div>
+    <div class="benefit" data-step="3">
+      <span class="ic"><svg class="i"><use href="#i-eye"/></svg></span>
+      <div><span class="st hyp">ожидаем</span><h3>Абитуриенты и внимание</h3><p>Игры с подписью «сделано в ИТМО» — витрина университета.</p></div>
+    </div>
+    <div class="benefit" data-step="4">
+      <span class="ic"><svg class="i"><use href="#i-coin"/></svg></span>
+      <div><span class="st plan">возможность</span><h3>Студентам — портфолио и заработок</h3><p>Лучшие игры можно довести до публикации и монетизировать.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>≈ 45 секунд.</p>
+    <p>[→] Что это даёт ИТМО. Первое — игры: каждый поток приносит новые студенческие игры для игровых событий университета, например ITMO GameDev Day.</p>
+    <p>[→] Второе — таланты: мы видим, кто умеет создавать, и можем дать этим студентам развиться.</p>
+    <p>[→] Третье — внимание: игры с подписью «сделано в ИТМО» — витрина для абитуриентов. Это мы будем проверять, а не обещаем.</p>
+    <p>[→] И студенты: у них остаётся портфолио, а лучшие игры можно довести до публикации и заработать. У студентов ШРВ уже есть примеры, когда концепты браузерных игр привлекали внимание.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Что нужно">
+  <div class="eyebrow">Просьба</div>
+  <h2>Небольшие вложения на самое нужное</h2>
+  <div class="budget">
+    <div class="card budget-card" data-step="1">
+      <div class="total"><b>550 000 ₽</b><span>на семестр-пилот (6 месяцев)</span></div>
+      <div class="stack"><i class="c1" style="width:70.9%"></i><i class="c2" style="width:13.1%"></i><i class="c3" style="width:5.5%"></i><i class="c4" style="width:5.5%"></i><i class="c5" style="width:3.3%"></i><i class="c6" style="width:1.8%"></i></div>
+      <table class="lines">
+        <tr><td><i class="c1"></i>Методист, 0,5 ставки</td><td>390 000 ₽</td></tr>
+        <tr class="sub"><td><i class="c2"></i>Корпоративная ИИ-подписка для студентов<small>командный тариф: места выдаём командам на время проекта</small></td><td>72 000 ₽</td></tr>
+        <tr><td><i class="c3"></i>Методические материалы</td><td>30 000 ₽</td></tr>
+        <tr><td><i class="c4"></i>Пилот и оценка результатов</td><td>30 000 ₽</td></tr>
+        <tr><td><i class="c5"></i>Хостинг и инфраструктура</td><td>18 000 ₽</td></tr>
+        <tr><td><i class="c6"></i>Демонстрации и мероприятия</td><td>10 000 ₽</td></tr>
+      </table>
+      <p class="without">Без методиста — <b>160 000 ₽</b> за семестр</p>
+    </div>
+    <div class="card methodist" data-step="2">
+      <span class="ic"><svg class="i"><use href="#i-check"/></svg></span>
+      <h3>Что ИТМО получит за семестр</h3>
+      <p class="why">Методист на полставки превращает опыт одного преподавателя в процесс, который можно передать кафедре.</p>
+      <ul>
+        <li>Отчёт с данными: чему научились студенты</li>
+        <li>Методику и материалы для кафедры</li>
+        <li>Новые игры к игровым событиям ИТМО</li>
+        <li>ИИ-доступ для команд по одной подписке</li>
+      </ul>
+    </div>
+  </div>
+  <p class="caveat">Суммы — из финмодели Play2Learn (первый период, 6 месяцев). Это оценки, а не смета.</p>
+  <aside class="notes">
+    <p>≈ 50 секунд.</p>
+    <p>[→] Что для этого нужно. Немного: 160 тысяч рублей на семестр на самое нужное. Главное — корпоративная ИИ-подписка: места выдаём командам на время проекта. Плюс методические материалы, пилот с оценкой результатов и демонстрации.</p>
+    <p>И методист на полставки — 390 тысяч за полгода. Итого 550 тысяч за семестр-пилот.</p>
+    <p>[→] Без методиста методика остаётся опытом одного преподавателя. С ним на выходе — отчёт с данными, материалы для кафедры и новые игры к игровым событиям ИТМО.</p>
+  </aside>
+</section>
+
+<section class="slide theme-cover finale" data-title="Предложение">
+  <div class="eyebrow">Предложение</div>
+  <p class="mission">Мы не просто готовим людей к существующим рабочим местам.</p>
+  <h1>Мы создаём поколение творцов.</h1>
+  <p class="sub" data-step="1">Предлагаем: <b>пилот на один семестр — 550 000 ₽</b></p>
+  <p class="meta"><b>Play2Learn</b> — образование на опережение · полная версия: i7ok.github.io/p2l</p>
+  <aside class="notes">
+    <p>≈ 15 секунд.</p>
+    <p>Мы не просто готовим людей к существующим рабочим местам — мы создаём поколение творцов.</p>
+    <p>[→] Предлагаем запустить пилот на один семестр. Полная версия презентации — по ссылке на слайде. Спасибо!</p>
+  </aside>
+</section>
+
+  <div class="controls">
+    <button id="menu" type="button" aria-pressed="true" title="Меню разделов (M)" aria-label="Меню разделов"><svg class="i"><use href="#i-menu"/></svg></button>
+    <button id="notes" type="button" aria-pressed="false" title="Речь (N)">N</button>
+    <button id="fullscreen" type="button" aria-pressed="false" title="Во весь экран (F)" aria-label="Во весь экран"><svg class="i"><use href="#i-full"/></svg></button>
+    <button id="prev" type="button" title="Назад (←)" aria-label="Назад">←</button>
+    <button id="next" type="button" title="Далее (→)" aria-label="Далее">→</button>
+  </div>
+  <div class="progress"><i></i></div>
+</div>
+</div>
+<div class="notes-panel" hidden></div>
+</main>
+
+<script src="js/deck.js?v=3"></script>
+</body>
+</html>

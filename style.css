@@ -500,6 +500,14 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .benefits.roomy .benefit { min-height: 300px; padding: 44px 42px; align-items: center; }
 .benefits.roomy h3 { font-size: 44px; }
 .benefits.roomy p { font-size: 29px; }
+.gems.twelve { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.gems.twelve img { aspect-ratio: 4 / 3; }
+.gems.twelve figcaption { font-size: 18px; padding: 30px 14px 10px; }
+.gems figure.star { box-shadow: 0 0 0 4px #ffcf5c, 0 20px 44px -26px rgba(33, 21, 51, .6); }
+.gems figure.star figcaption { color: #ffe39a; }
+.gem-site { display: grid; align-content: center; gap: 6px; padding: 14px; border-radius: 18px; background: var(--violet); color: #fff; text-decoration: none; text-align: center; }
+.gem-site b { font-size: 26px; }
+.gem-site span { font-size: 15px; color: var(--on-cover-hi); word-break: break-all; }
 .gems.eight { grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .gems.eight figcaption { font-size: 21px; padding: 34px 18px 12px; }
 
@@ -537,7 +545,7 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .lines tr.sub td { color: var(--ink); font-weight: 650; }
 .without { margin-top: 14px; padding: 12px 20px; border-radius: 12px; background: var(--violet-soft); font-size: 26px; color: var(--muted); }
 .without b { color: var(--violet); }
-.c5 { background: #8d7fa3; } .c6 { background: #e2dbea; }
+.c5 { background: #8d7fa3; } .c6 { background: #e2dbea; } .c7 { background: #f1ecf7; }
 .methodist { padding: 34px 40px; }
 .methodist .ic { float: right; width: 84px; height: 84px; }
 .methodist h3 { font-size: 40px; margin-bottom: 14px; }

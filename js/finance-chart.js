@@ -33,7 +33,11 @@
     el('line', { class: 'grid', x1: L, x2: W - R, y1: y(v), y2: y(v) });
     el('text', { x: L - 12, y: y(v) + 6, 'text-anchor': 'end' }, v ? mln(v) : '0');
   }
-  for (let m = 12; m <= F.months; m += 12) el('text', { x: x(m), y: H - 12, 'text-anchor': m === F.months ? 'end' : 'middle' }, (m / 12) + (m === 12 ? ' год' : ' года'));
+  // Подписи по семестрам: середина каждого полугодия
+  for (let k = 1; k * 6 <= F.months; k++) {
+    el('line', { class: 'grid', x1: x(k * 6 + .5), x2: x(k * 6 + .5), y1: y(0), y2: y(0) + 8 });
+    el('text', { x: x(k * 6 - 2.5), y: H - 12, 'text-anchor': 'middle' }, k + '-й сем.');
+  }
 
   const pts = arr => arr.map((v, i) => `${x(i + 1).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   el('polygon', { class: 'inc-area', points: `${x(1)},${y(0)} ${pts(F.incomeCum)} ${x(F.months)},${y(0)}` });
@@ -47,7 +51,7 @@
   if (pb !== F.payback) console.warn('Месяц окупаемости по данным', pb, '≠ указанному', F.payback);
   el('line', { class: 'mark', x1: x(pb), x2: x(pb), y1: T, y2: y(0) });
   el('circle', { class: 'dot', cx: x(pb), cy: y(F.incomeCum[pb - 1]), r: 9 });
-  el('text', { class: 'mark-label', x: x(pb) + 12, y: T + 56 }, 'Окупаемость · ' + pb + '-й мес.');
+  el('text', { class: 'mark-label', x: x(pb) + 12, y: T + 56 }, 'Окупаемость · ' + Math.ceil(pb / 6) + '-й семестр');
 
   const last = F.months;
   el('text', { class: 'line-label', x: x(last) - 4, y: y(F.incomeCum[last - 1]) - 14, 'text-anchor': 'end', style: 'fill:#6008c4' }, 'Приход: ' + mln(F.incomeCum[last - 1]) + ' ₽');

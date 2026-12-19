@@ -500,11 +500,33 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .benefits.roomy .benefit { min-height: 300px; padding: 44px 42px; align-items: center; }
 .benefits.roomy h3 { font-size: 44px; }
 .benefits.roomy p { font-size: 29px; }
-.gems.twelve { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.gems.twelve { grid-template-columns: repeat(6, 1fr); gap: 22px; }
 .gems.twelve img { aspect-ratio: 4 / 3; }
 .gems.twelve figcaption { font-size: 18px; padding: 30px 14px 10px; }
-.gems figure.star { box-shadow: 0 0 0 4px #ffcf5c, 0 20px 44px -26px rgba(33, 21, 51, .6); }
-.gems figure.star figcaption { color: #ffe39a; }
+/* Как на сайте play2learn: звёздочка в углу, зелёное свечение у сданных, радуга и искры у сданной со звёздочкой */
+.gstar { position: absolute; z-index: 3; top: 10px; left: 10px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #f5b301; font-size: 26px; font-style: normal; line-height: 1; box-shadow: 0 6px 16px -6px rgba(33, 21, 51, .5); }
+.gstar.maybe { color: #f5b301; background: rgba(255, 255, 255, .92); }
+.gems figure.sub { box-shadow: 0 0 0 2px #5cc98a, 0 0 26px 4px rgba(52, 199, 105, .55), 0 12px 32px -10px rgba(30, 140, 70, .5); }
+@property --rainbow-turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.gems figure.rainbow { overflow: visible; isolation: isolate; }
+.gems figure.rainbow img { border-radius: 18px; }
+.gems figure.rainbow figcaption { border-radius: 0 0 18px 18px; }
+.gems figure.rainbow::before, .gems figure.rainbow::after { content: ""; position: absolute; z-index: -1; background: conic-gradient(from var(--rainbow-turn), #ff5f6d, #ffb347, #ffe94d, #5ee88a, #45c8ff, #7b6cff, #ff6fd8, #ff5f6d); animation: rainbow-turn 6s linear infinite; pointer-events: none; }
+.gems figure.rainbow::before { inset: -8px; border-radius: 26px; filter: blur(12px); opacity: .8; }
+.gems figure.rainbow::after { inset: -4px; border-radius: 22px; padding: 3px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+@keyframes rainbow-turn { to { --rainbow-turn: 360deg; } }
+.gems .sparkle { position: absolute; z-index: -1; left: var(--x); top: var(--y); color: var(--c); font-size: var(--s); line-height: 1; text-shadow: 0 0 6px var(--c), 0 0 14px rgba(255, 255, 255, .9); opacity: 0; pointer-events: none; animation: sparkle-out var(--t) ease-out var(--delay) infinite; }
+.gems .sparkle::before { content: var(--g); }
+@keyframes sparkle-out {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(0deg); }
+  18%, 65% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--r)); }
+}
+@media (prefers-reduced-motion: reduce) { .gems figure.rainbow::before, .gems figure.rainbow::after { animation: none; } .gems .sparkle { display: none; } }
+.gem-legend { display: flex; gap: 28px; margin: 18px 0 0; font-size: 20px; color: var(--muted); }
+.gem-legend span { display: inline-flex; align-items: center; gap: 10px; }
+.gem-legend .gstar { position: static; width: 30px; height: 30px; font-size: 19px; }
+.glow-key { display: inline-block; width: 22px; height: 22px; border-radius: 6px; background: #e8f6ed; box-shadow: 0 0 0 2px #5cc98a, 0 0 12px 2px rgba(52, 199, 105, .55); }
 .gem-site { display: grid; align-content: center; gap: 6px; padding: 14px; border-radius: 18px; background: var(--violet); color: #fff; text-decoration: none; text-align: center; }
 .gem-site b { font-size: 26px; }
 .gem-site span { font-size: 15px; color: var(--on-cover-hi); word-break: break-all; }
@@ -543,9 +565,11 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .lines tr:first-child td { color: var(--ink); font-weight: 700; }
 .lines small { display: block; margin: 2px 0 0 28px; font-size: 19px; color: var(--dim); }
 .lines tr.sub td { color: var(--ink); font-weight: 650; }
+.lines tr.group td { padding-top: 12px; border-bottom: 2px solid var(--violet-mid); color: var(--violet); font-size: 19px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.lines tr.group td:last-child { color: var(--violet); }
 .without { margin-top: 14px; padding: 12px 20px; border-radius: 12px; background: var(--violet-soft); font-size: 26px; color: var(--muted); }
 .without b { color: var(--violet); }
-.c5 { background: #8d7fa3; } .c6 { background: #e2dbea; } .c7 { background: #f1ecf7; }
+.c5 { background: #8d7fa3; } .c6 { background: #e2dbea; } .c7 { background: #f1ecf7; } .cdev { background: #3b2a52; }
 .methodist { padding: 34px 40px; }
 .methodist .ic { float: right; width: 84px; height: 84px; }
 .methodist h3 { font-size: 40px; margin-bottom: 14px; }
@@ -573,6 +597,45 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .tag-note { margin-top: 14px; font-size: 28px; color: var(--on-cover); }
 .js .new-price.on .sale { animation: pop .6s var(--ease) .2s both; }
 @keyframes pop { from { transform: scale(.2) rotate(-30deg); opacity: 0; } }
+
+/* ---------- Акция: купон, ценник-взрыв, штамп ---------- */
+.promo-slide { padding-top: 130px; }
+.promo-ribbon { position: absolute; top: 150px; right: -60px; z-index: 2; padding: 14px 110px 14px 60px; background: #ffcf5c; color: #3a2300; font-size: 26px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; transform: rotate(4deg); box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .5); }
+.promo-ribbon span { margin-right: 14px; padding: 4px 14px; border-radius: 8px; background: #e5484d; color: #fff; }
+.promo-slide h2 { margin-top: 40px; max-width: 1100px; color: #fff; }
+.deal { display: grid; grid-template-columns: 980px 1fr; gap: 60px; align-items: center; margin-top: 20px; }
+.coupon { position: relative; padding: 40px 54px 34px; border-radius: 28px; background: #fff; color: var(--ink); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55);
+  -webkit-mask: radial-gradient(circle 30px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 30px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 30px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 30px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat; }
+.coupon::before { content: ""; position: absolute; inset: 16px; border: 3px dashed var(--violet-mid); border-radius: 18px; pointer-events: none; }
+.coupon-top { display: flex; justify-content: space-between; font-size: 20px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--violet); }
+.coupon-what { margin-top: 18px; font-size: 34px; font-weight: 750; letter-spacing: -.02em; }
+.coupon-old { display: flex; align-items: baseline; gap: 18px; margin-top: 16px; }
+.coupon-old s { font-size: 56px; font-weight: 750; color: #9a8fa8; text-decoration-thickness: 6px; text-decoration-color: #e5484d; }
+.coupon-old span { font-size: 22px; color: var(--muted); }
+.coupon-new { margin-top: 4px; font-size: 136px; font-weight: 800; letter-spacing: -.055em; line-height: 1; color: var(--violet); white-space: nowrap; }
+.coupon-foot { margin-top: 22px; padding-top: 18px; border-top: 2px dashed var(--line); font-size: 21px; color: var(--muted); }
+.stamp { position: absolute; right: 54px; bottom: 96px; padding: 10px 26px; border: 6px solid #e5484d; border-radius: 14px; color: #e5484d; font-size: 44px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; transform: rotate(-14deg); mix-blend-mode: multiply; }
+.js .stamp { opacity: 0; transform: rotate(-14deg) scale(2.4); transition: opacity .25s ease, transform .35s cubic-bezier(.2, 1.6, .4, 1); }
+.js .stamp.on { opacity: .92; transform: rotate(-14deg) scale(1); }
+.burst { position: relative; width: 420px; height: 420px; margin: 0 auto; }
+.burst svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #ffcf5c; filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .35)); animation: burst-spin 22s linear infinite; }
+.burst span { position: absolute; inset: 0; display: grid; place-items: center; color: #3a2300; font-size: 118px; font-weight: 900; letter-spacing: -.05em; transform: rotate(-10deg); }
+@keyframes burst-spin { to { rotate: 360deg; } }
+.js .burst { transform: scale(.2) rotate(-40deg); }
+.js .burst.on { transform: none; transition: transform .7s cubic-bezier(.2, 1.6, .4, 1), opacity .3s ease; }
+.perks { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.perks li { position: relative; padding-left: 52px; font-size: 30px; font-weight: 700; color: #fff; }
+.perks li::before { content: "✓"; position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #ffcf5c; color: #3a2300; font-size: 24px; font-weight: 900; }
+@media (prefers-reduced-motion: reduce) { .burst svg { animation: none; } }
+
+/* ---------- Что получит ИТМО: 3 × 2 ---------- */
+.benefits.three { grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+.benefits.three .benefit { grid-template-columns: 72px 1fr; gap: 20px; min-height: 290px; padding: 30px 30px; }
+.benefits.three .ic { width: 72px; height: 72px; border-radius: 18px; }
+.benefits.three .ic svg { width: 40px; height: 40px; }
+.benefits.three h3 { font-size: 32px; }
+.benefits.three p { font-size: 23px; }
 
 /* ---------- Стартап: услуга ---------- */
 .svc { display: grid; grid-template-columns: 660px 1fr; gap: 44px; margin-top: 10px; align-items: stretch; }

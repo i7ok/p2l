@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play2Learn — Full presentation</title>
+<meta name="description" content="Play2Learn: обучение через создание образовательных игр. Философия, метод, продукт и финансовая модель.">
+<meta name="theme-color" content="#6008c4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236008c4'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' fill='white' text-anchor='middle'%3EP2L%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+
+<!-- Пиктограммы -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11l2 2 4-4"/></symbol>
+  <symbol id="i-system" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></symbol>
+  <symbol id="i-adapt" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M16 9h4a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-4-3h-3"/></symbol>
+  <symbol id="i-peak" viewBox="0 0 24 24"><path d="M2 20l7-11 4 6 3-4 6 9z"/><path d="M9 9V3l4 2-4 2"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-uni" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5H3zM5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18M4 17h16"/></symbol>
+  <symbol id="i-teacher" viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><path d="M2 21v-3a5 5 0 0 1 8.5-3.5L14 11M11 3h10v10h-7"/></symbol>
+  <symbol id="i-student" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 2.8v4.4h-4.4"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 3.9 4.9l-.9 4A2.6 2.6 0 0 1 16.4 18L14 15h-4l-2.4 3A2.6 2.6 0 0 1 3 16.9l-.9-4A4 4 0 0 1 6 8z"/><path d="M7 11v3M5.5 12.5h3M16 11.5h.01M18 13.5h.01"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M10 11l2 2 3-3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.5 5 4.2 0 1.1-1.1 1.9-2.5 1.9-1 0-2-.4-2.5-1.2M12 6.5V8M12 16v1.5"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+
+<aside class="side" aria-label="Разделы презентации">
+  <a class="side-head" href="#1">
+    <div class="wordmark">Play<span>2</span>Learn</div>
+    <small>Full presentation</small>
+  </a>
+  <nav id="nav"></nav>
+  <a class="alt-link" href="index.html">← Основная версия, 3 минуты</a>
+  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> шаги · <kbd>F</kbd> весь экран<br><kbd>N</kbd> речь · <kbd>M</kbd> меню</div>
+</aside>
+
+<main class="main">
+<div class="viewport">
+<div class="stage">
+  <div class="brand"><img src="assets/itmo-white.png" alt="ИТМО" width="1040" height="410"></div>
+  <div class="counter" aria-live="polite"></div>
+
+<!-- ================= АКТ I. БУДУЩЕЕ ОБРАЗОВАНИЯ ================= -->
+
+<section class="slide theme-cover cover" data-act="I" data-title="Play2Learn">
+  <div class="eyebrow">Play2Learn · предложение для ИТМО</div>
+  <h1>Будущее нельзя выучить по учебнику. <span>Но можно научиться его создавать.</span></h1>
+  <p class="sub"><b>Play2Learn</b> — образование на опережение</p>
+  <p class="meta"><b>Илья Савенок</b><br>ИТМО · Школа разработки видеоигр · магистратура · 2026</p>
+  <aside class="notes"><p>Мы предлагаем не очередной тренажёр, а образовательную среду, в которой студент становится автором, исследователем и разработчиком.</p></aside>
+</section>
+
+<section class="slide" data-act="I" data-title="Мир меняется">
+  <div class="eyebrow">Акт I · Будущее образования</div>
+  <h2>Мир меняется</h2>
+  <div class="timeline">
+    <div data-step="1"><div class="when">Вчера</div><div class="what">ценилось знание</div></div>
+    <div data-step="2"><div class="when">Сегодня</div><div class="what">ценится умение применять знания</div></div>
+    <div class="future" data-step="3"><div class="when">Завтра</div><div class="what">важнее способность создавать новое</div></div>
+  </div>
+  <p class="punch" data-step="4">Когда инструменты меняются быстрее образовательных программ, умение учиться важнее владения конкретным инструментом.</p>
+  <aside class="notes">
+    <p>Это риторическая рамка, а не утверждение, что знания утратили ценность.</p>
+    <p>Мы не знаем, какие технологии и профессии будут актуальны через десять лет, но можем развивать способность адаптироваться, исследовать и создавать.</p>
+  </aside>
+</section>
+
+<section class="slide" data-act="I" data-title="Кого мы готовим?">
+  <div class="eyebrow">Акт I · Будущее образования</div>
+  <h2>Кого мы готовим?</h2>
+  <div class="versus">
+    <div class="head">Исполнитель</div><div></div><div class="head make" data-step="2">Творец</div>
+    <div class="a" data-step="1" style="transition-delay:0ms">Получает задачу</div><div class="arrow" data-step="2">→</div><div class="b" data-step="2">Формулирует задачу</div>
+    <div class="a" data-step="1" style="transition-delay:110ms">Следует инструкции</div><div class="arrow" data-step="3">→</div><div class="b" data-step="3">Проектирует решение</div>
+    <div class="a" data-step="1" style="transition-delay:220ms">Ищет правильный ответ</div><div class="arrow" data-step="4">→</div><div class="b" data-step="4">Исследует возможности</div>
+    <div class="a" data-step="1" style="transition-delay:330ms">Избегает ошибок</div><div class="arrow" data-step="5">→</div><div class="b" data-step="5">Учится на ошибках</div>
+    <div class="a" data-step="1" style="transition-delay:440ms">Ожидает оценки</div><div class="arrow" data-step="6">→</div><div class="b" data-step="6">Оценивает результат</div>
+  </div>
+  <p class="punch" data-step="7">Наша цель — развивать <span class="hi">самостоятельность мышления</span>.</p>
+  <aside class="notes">
+    <p>Сначала — установки исполнителя: получает задачу, следует инструкции, ищет правильный ответ, избегает ошибок, ждёт оценки. Затем по одной — установки творца рядом.</p>
+    <p>Это сравнение образовательных установок, а не противопоставление профессий или обесценивание офисного труда.</p>
+    <p>Мы хотим готовить не только исполнителей, но и творцов — людей, способных создавать новые возможности.</p>
+  </aside>
+</section>
+
+<section class="slide" data-act="I" data-title="Навыки будущего">
+  <div class="eyebrow">Акт I · Будущее образования</div>
+  <h2>Навыки будущего</h2>
+  <div class="skills">
+    <div class="skill" data-step="1"><span class="ic"><svg class="i"><use href="#i-bulb"/></svg></span><div><b>Креативность</b><span>Нестандартные решения</span></div></div>
+    <div class="skill" data-step="1"><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><div><b>Критическое мышление</b><span>Анализ и проверка информации</span></div></div>
+    <div class="skill" data-step="1"><span class="ic"><svg class="i"><use href="#i-system"/></svg></span><div><b>Системное мышление</b><span>Понимание взаимосвязей</span></div></div>
+    <div class="skill" data-step="2"><span class="ic"><svg class="i"><use href="#i-adapt"/></svg></span><div><b>Адаптивность</b><span>Работа в условиях изменений</span></div></div>
+    <div class="skill" data-step="2"><span class="ic"><svg class="i"><use href="#i-ai"/></svg></span><div><b>ИИ-грамотность</b><span>Управление интеллектуальными инструментами</span></div></div>
+    <div class="skill" data-step="2"><span class="ic"><svg class="i"><use href="#i-flask"/></svg></span><div><b>Экспериментирование</b><span>Формирование и проверка гипотез</span></div></div>
+    <div class="skill" data-step="3"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><div><b>Коммуникация</b><span>Работа в команде и передача знаний</span></div></div>
+    <div class="skill" data-step="3"><span class="ic"><svg class="i"><use href="#i-peak"/></svg></span><div><b>Устойчивость</b><span>Преодоление неудач</span></div></div>
+    <div class="skill" data-step="3"><span class="ic"><svg class="i"><use href="#i-compass"/></svg></span><div><b>Самостоятельность</b><span>Принятие решений и ответственность</span></div></div>
+  </div>
+  <p class="caveat">Это <b>цели методики</b>, а не доказанные эффекты.</p>
+  <aside class="notes"><p>Мы стремимся развивать эти компетенции в рамках одного проекта. Это цели методики, а не уже доказанные эффекты.</p></aside>
+</section>
+
+<!-- ================= АКТ II. НОВАЯ ОБРАЗОВАТЕЛЬНАЯ ФИЛОСОФИЯ ================= -->
+
+<section class="slide" data-act="II" data-title="Образование на опережение">
+  <div class="eyebrow">Акт II · Новая образовательная философия</div>
+  <h2>Четыре принципа</h2>
+  <div class="principles">
+    <div class="card principle main" data-step="1"><span class="num">01</span><h3>Образование на опережение</h3><p>Формируем навыки, востребованные завтра, а не только сегодня.</p></div>
+    <div class="card principle" data-step="2"><span class="num">02</span><h3>Свобода творчества</h3><p>Создаём условия для самостоятельного развития вместо навязывания готовых решений.</p></div>
+    <div class="card principle" data-step="3"><span class="num">03</span><h3>Культура эксперимента</h3><p>Неудача — источник информации, а не конец работы.</p></div>
+    <div class="card principle" data-step="4"><span class="num">04</span><h3>Созидание вместо исполнения</h3><p>Учим находить проблемы, придумывать решения и воплощать идеи.</p></div>
+  </div>
+  <aside class="notes"><p>Мы не адаптируем образование к сегодняшнему миру — мы готовим людей к миру, которого ещё нет. Не просто выдаём задания, а создаём условия для самостоятельного развития.</p></aside>
+</section>
+
+<section class="slide" data-act="II" data-title="От задания к возможности">
+  <div class="eyebrow">Акт II · Новая образовательная философия</div>
+  <h2>От задания к возможности</h2>
+  <div class="task-pair">
+    <div class="task before"><div class="tag">До</div><q>Решите задачу симплекс-методом</q></div>
+    <div class="arrow" data-step="1"><svg class="i"><use href="#i-arrow"/></svg></div>
+    <div class="task after" data-step="1"><div class="tag">После</div><q>Создайте игру, которая научит других людей симплекс-методу</q></div>
+  </div>
+  <ul class="needs" data-step="2">
+    <li>понять алгоритм</li><li>найти применение</li><li>придумать механики</li><li>спроектировать продукт</li><li>реализовать</li><li>проверить, чему игра учит</li>
+  </ul>
+  <p class="big-line" data-step="3">Одна цель —<br><span class="hi">бесконечное количество творческих решений.</span></p>
+  <aside class="notes">
+    <p>Во втором случае студенту необходимо понять алгоритм, найти область применения, придумать механики, спроектировать продукт, реализовать его и проверить образовательную ценность.</p>
+    <p>Мы не убираем учебную задачу. Мы превращаем её в пространство для творчества.</p>
+  </aside>
+</section>
+
+<section class="slide" data-act="II" data-title="Право на ошибку">
+  <div class="cycle-layout">
+    <svg class="cycle" viewBox="0 0 900 800" role="img" aria-label="Цикл: идея, реализация, тестирование, анализ, улучшение и снова идея. В центре: ошибка не равна поражению.">
+      <defs><marker id="arrow-head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d2bdf0"/></marker></defs>
+      <g data-step="1"><path class="arc" d="M547.7 116.3 A300 300 0 0 1 689.6 219.5"/></g>
+      <g data-step="2"><path class="arc" d="M750.0 405.2 A300 300 0 0 1 695.7 572.1"/></g>
+      <g data-step="3"><path class="arc" d="M537.7 686.9 A300 300 0 0 1 362.3 686.9"/></g>
+      <g data-step="4"><path class="arc" d="M204.3 572.1 A300 300 0 0 1 150.0 405.2"/></g>
+      <g data-step="5"><path class="arc" d="M210.4 219.5 A300 300 0 0 1 352.3 116.3"/></g>
+      <g class="node"><rect x="335" y="60" width="230" height="80" rx="40"/><text x="450" y="100">Идея</text></g>
+      <g class="node" data-step="1"><rect x="620.3" y="267.3" width="230" height="80" rx="40"/><text x="735.3" y="307.3">Реализация</text></g>
+      <g class="node" data-step="2"><rect x="511.3" y="602.7" width="230" height="80" rx="40"/><text x="626.3" y="642.7">Тестирование</text></g>
+      <g class="node" data-step="3"><rect x="158.7" y="602.7" width="230" height="80" rx="40"/><text x="273.7" y="642.7">Анализ</text></g>
+      <g class="node" data-step="4"><rect x="49.7" y="267.3" width="230" height="80" rx="40"/><text x="164.7" y="307.3">Улучшение</text></g>
+      <g class="core" data-step="6"><circle cx="450" cy="400" r="150"/><text x="450" y="378">Ошибка</text><text x="450" y="432">≠ поражение</text></g>
+    </svg>
+    <div class="cycle-text">
+      <div class="eyebrow">Акт II · Новая образовательная философия</div>
+      <h2>Право на ошибку</h2>
+      <p class="lead" data-step="6">Неудача — не конец проекта, а <span class="hi">начало следующей итерации</span>.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Оцениваем не только конечный результат, но и способность анализировать ошибки, пересматривать решения и улучшать продукт.</p>
+    <p>Мы не учим никогда не ошибаться. Мы учим продолжать работу, когда первоначальный план не сработал.</p>
+  </aside>
+</section>
+
+<section class="slide" data-act="II" data-title="ИИ как усилитель человека">
+  <div class="eyebrow">Акт II · Новая образовательная философия</div>
+  <h2>Чем больше умеют машины, тем важнее то, что умеет человек</h2>
+  <div class="ai-layout">
+    <div class="ai-grid" data-step="1">
+      <div class="h ai">ИИ помогает</div><div class="h man">Человек определяет</div>
+      <div class="c">Писать код</div><div class="c man">Что создавать</div>
+      <div class="c">Создавать прототипы</div><div class="c man">Зачем создавать</div>
+      <div class="c">Автоматизировать рутину</div><div class="c man">Какие решения принимать</div>
+      <div class="c">Проверять решения</div><div class="c man">Что считать успехом</div>
+    </div>
+    <p class="punch" data-step="1">ИИ расширяет возможности человека. Образование учит ими пользоваться.</p>
+  </div>
+  <div class="bars" data-step="2">
+    <div class="bar-row"><span>Без ИИ, 7 дней</span><div class="days"><i class="d-proto"></i><i class="d-proto"></i><i class="d-proto"></i><i class="d-proto"></i><i class="d-fix"></i><i class="d-fix"></i><i class="d-test"></i></div></div>
+    <div class="bar-row"><span>С ИИ, 7 дней</span><div class="days"><i class="d-proto"></i><i class="d-fix"></i><i class="d-fix"></i><i class="d-test"></i><i class="d-test"></i><i class="d-test"></i><i class="d-test"></i></div></div>
+    <div class="legend"><span><i class="d-proto"></i>прототипирование</span><span><i class="d-fix"></i>доработка</span><span><i class="d-test"></i>тестирование</span></div>
+    <p class="small">Иллюстративное распределение времени, а не измеренный эффект.</p>
+  </div>
+  <aside class="notes">
+    <p>ИИ снижает технический порог. Студент сохраняет авторство и ответственность за проверку.</p>
+    <p>Рациональное использование квот, декомпозиция, документация, отдельные сессии с релевантным контекстом и выбор модели под сложность задачи — часть практической ИИ-грамотности.</p>
+    <p>Полосы — иллюстрация: время освобождается для тестирования. Это не замер.</p>
+  </aside>
+</section>
+
+<!-- ================= АКТ III. ОТ ФИЛОСОФИИ К ПРАКТИКЕ ================= -->
+
+<section class="slide" data-act="III" data-title="Метод Play2Learn">
+  <div class="eyebrow">Акт III · От философии к практике</div>
+  <h2>Метод Play2Learn</h2>
+  <div class="chains">
+    <div class="chain old" data-step="1">
+      <div class="label">Обычная образовательная игра</div>
+      <ol><li>Студент играет</li><li>студент учится</li></ol>
+    </div>
+    <div class="chain new" data-step="2">
+      <div class="label">Play2Learn</div>
+      <ol><li>Изучает алгоритм</li><li>создаёт игру</li><li class="teach">учит других</li></ol>
+    </div>
+  </div>
+  <p class="punch" data-step="3">Чтобы научить другого, необходимо разобраться самому.</p>
+  <aside class="notes">
+    <p>Ключевое отличие — обучение посредством создания образовательных игр.</p>
+    <p>Алгоритмы должны быть встроены в значимые игровые механики, а не существовать отдельно в виде теста или декоративной мини-игры. Игра — средство достижения учебной цели.</p>
+  </aside>
+</section>
+
+<section class="slide" data-act="III" data-title="Путь студента">
+  <div class="eyebrow">Акт III · От философии к практике</div>
+  <h2>Путь студента</h2>
+  <div class="path">
+    <div class="stage-card" data-step="1"><div class="k">1</div><h3>Алгоритмы</h3><p>Изучение алгоритмов и учебная задача</p></div>
+    <div class="stage-card loop" data-step="2"><div class="k">2</div><h3>Проектирование</h3><p>Жанр, игровой цикл, алгоритм в механиках</p></div>
+    <div class="stage-card" data-step="3"><div class="k">3</div><h3>GDD</h3><p>Правила и образовательная составляющая</p></div>
+    <div class="stage-card" data-step="4"><div class="k">4</div><h3>Прототип с ИИ</h3><p>Реализация и проверка основных механик</p></div>
+    <div class="stage-card loop" data-step="5"><div class="k">5</div><h3>Тесты и итерации</h3><p>Алгоритм, игровой опыт, чему учит игра</p></div>
+    <div class="stage-card final" data-step="7"><div class="k">6</div><h3>Готовая игра</h3><p>Релиз и оценка полученных знаний</p></div>
+  </div>
+  <div class="return" data-step="6">
+    <svg viewBox="0 0 1680 150" aria-hidden="true">
+      <defs><marker id="arrow-up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6008c4"/></marker></defs>
+      <path d="M1266 4 C1266 130 414 130 414 14"/>
+    </svg>
+    <span>новая итерация</span>
+  </div>
+  <aside class="notes"><p>Шесть этапов. После тестирования студент возвращается к проектированию столько раз, сколько нужно: алгоритм должен работать, игра — увлекать, а знания — переноситься.</p></aside>
+</section>
+
+<section class="slide" data-act="III" data-title="Это уже происходит">
+  <div class="eyebrow">Акт III · От философии к практике · Апробация на курсе</div>
+  <h2>Это уже происходит</h2>
+  <div class="stats" data-step="1">
+    <div class="stat"><b>11</b>проектов студентов</div>
+    <div class="stat"><b>10</b>мини-игр</div>
+    <div class="stat"><b>8</b>релизов</div>
+    <div class="stat site"><a href="https://i7ok.github.io/play2learn/" target="_blank" rel="noopener">i7ok.github.io/play2learn</a></div>
+  </div>
+  <div class="projects">
+    <a class="project" data-step="2" href="https://i7ok.github.io/play2learn/students/teplitsa/game/greenhouse/" target="_blank" rel="noopener">
+      <img src="assets/projects/teplitsa.jpg" alt="Экран игры «Теплица»: бак с водой, грядки и панель полива">
+      <div class="body"><span class="st rel">Релиз</span><h3>Теплица</h3><p class="theme">Управление поливом теплицы</p><p class="alg">Множители Лагранжа · динамическое программирование Беллмана</p><span class="url">i7ok.github.io/play2learn/…/greenhouse</span></div>
+    </a>
+    <a class="project" data-step="2" href="https://leonardower.github.io/itmo_mo_project-5sem__2026/prototype/" target="_blank" rel="noopener">
+      <img src="assets/projects/nochnaya-smena.jpg" alt="Пиксельная улица из мини-игры «Последний рейс» с автобусом">
+      <div class="body"><span class="st proto">Прототип</span><h3>Ночная смена</h3><p class="theme">Управление автобусным парком</p><p class="alg">Симплекс-метод · имитация отжига</p><span class="url">leonardower.github.io/…/prototype</span></div>
+    </a>
+    <a class="project" data-step="2" href="https://i7ok.github.io/play2learn/students/optima/game/release/" target="_blank" rel="noopener">
+      <img src="assets/projects/optima.jpg" alt="Заставка игры «ОПТИМА // ТЕТИС-7»: пиксельная мастерская">
+      <div class="body"><span class="st rel">Релиз</span><h3>ОПТИМА // ТЕТИС-7</h3><p class="theme">Инженерная головоломка</p><p class="alg">Методы глобальной оптимизации: сужение сетки, муравьиный, Пиявского, отжиг</p><span class="url">i7ok.github.io/play2learn/…/optima</span></div>
+    </a>
+    <a class="project" data-step="2" href="https://smaf1-dev.github.io/FirstOffice/" target="_blank" rel="noopener">
+      <img src="assets/projects/first-office.jpg" alt="Главное меню игры «Первый офис»: изометрический офис инди-студии">
+      <div class="body"><span class="st rel">Релиз</span><h3>Первый офис</h3><p class="theme">Симулятор инди-студии</p><p class="alg">Симплекс-метод · динамическое программирование Беллмана</p><span class="url">smaf1-dev.github.io/FirstOffice</span></div>
+    </a>
+  </div>
+  <p class="caveat" data-step="3">Прототипы показывают, что подход <b>реализуем</b>. Образовательную эффективность они пока не доказывают.</p>
+  <aside class="notes">
+    <p>Уже проводится практическая апробация: на сайте курса — 11 студенческих проектов, у 10 есть мини-игра, 6 вышли в релиз.</p>
+    <p>Проекты находятся на разных стадиях. Наличие прототипов показывает реализуемость подхода, но не доказывает образовательную эффективность.</p>
+  </aside>
+</section>
+
+<section class="slide" data-act="III" data-title="Исследование эффективности">
+  <div class="eyebrow">Акт III · От философии к практике</div>
+  <h2>Как проверим, что это работает <span class="badge">план исследования</span></h2>
+  <div class="topic" data-step="1"><small>Научная тема</small>Разработка и исследование метода интеграции учебных алгоритмических задач в игровые проекты студентов</div>
+  <div class="measures">
+    <div class="measure" data-step="2"><b>Понимание алгоритмов</b><span>До и после обучения</span></div>
+    <div class="measure" data-step="2"><b>Перенос знаний</b><span>Решение новых задач</span></div>
+    <div class="measure" data-step="2"><b>Интеграция в механики</b><span>Алгоритм — часть игры, а не тест в ней</span></div>
+    <div class="measure" data-step="3"><b>Самостоятельность</b><span>Решения, которые студент принимает сам</span></div>
+    <div class="measure" data-step="3"><b>Работа с ошибками</b><span>Анализ и улучшение проекта</span></div>
+    <div class="measure control" data-step="3"><b>Контрольная группа</b><span>Если удастся обеспечить сопоставимые условия</span></div>
+  </div>
+  <p class="caveat" data-step="3">Это направления оценки, <b>результатов пока нет</b>. О причинности будем говорить только при подходящем дизайне эксперимента.</p>
+  <aside class="notes"><p>Предлагаемые направления оценки — это план исследования, а не результаты. Не заявляем доказанную причинность без соответствующего дизайна эксперимента.</p></aside>
+</section>
+
+<!-- ================= АКТ IV. ЧТО ЭТО ДАЁТ ИТМО ================= -->
+
+<section class="slide" data-act="IV" data-title="Находим таланты">
+  <div class="eyebrow">Акт IV · Что это даёт ИТМО</div>
+  <h2>Находим «гемы» — творческие таланты</h2>
+  <div class="gems" data-step="1">
+    <figure><img src="assets/projects/predel-glubiny.jpg" alt="Титульный арт игры «Предел глубины»: рыцарь с фонарём, каменный голем и призрачный маг"><figcaption>Предел глубины</figcaption></figure>
+    <figure><img src="assets/projects/iznanka-zatmeniya.jpg" alt="Заставка игры «Изнанка затмения»: вышитый лунный мотылёк над ночной долиной"><figcaption>Изнанка затмения</figcaption></figure>
+    <figure><img src="assets/projects/posledniy-seans.jpg" alt="Изометрическая карта района из игры «Последний сеанс» с кинотеатром в центре"><figcaption>Последний сеанс</figcaption></figure>
+    <figure><img src="assets/projects/ashen-depths.jpg" alt="Иллюстрация из GDD «ASHEN DEPTHS»: пиксельный бой пилигрима с огромным мертвецом в венце из свечей"><figcaption>ASHEN DEPTHS</figcaption></figure>
+    <figure><img src="assets/projects/eden-lost-islands.jpg" alt="Художественный концепт «EDEN: Lost Islands»: остров с растениями и духом природы"><figcaption>EDEN: Lost Islands</figcaption></figure>
+    <figure><img src="assets/projects/poslednyaya-liniya.jpg" alt="Карта посёлка из игры «Последняя линия» с электростанциями и линиями электропередачи"><figcaption>Последняя линия</figcaption></figure>
+  </div>
+  <p class="gems-line" data-step="2">Типовая задача показывает, <span class="muted-t">кто решил</span>. Игра показывает, <span class="hi">кто умеет создавать</span>.</p>
+  <aside class="notes">
+    <p>Это всё работы студентов курса по методам оптимизации. В обычной контрольной видно только, кто решил задачу. В игре видно, у кого талант к арту, геймдизайну, сюжету, программированию.</p>
+    <p>Так мы находим «гемы» — творческих студентов, которых иначе бы не заметили, — и даём им раскрыться. Для ИТМО это кандидаты в игровые проекты, на игровые события и в Школу разработки видеоигр.</p>
+  </aside>
+</section>
+
+<section class="slide" data-act="IV" data-title="Что получает ИТМО">
+  <div class="eyebrow">Акт IV · Что это даёт ИТМО</div>
+  <h2>Что получают университет и кафедра</h2>
+  <div class="benefits">
+    <div class="benefit main" data-step="1">
+      <span class="ic"><svg class="i"><use href="#i-game"/></svg></span>
+      <div><span class="st fact">уже есть</span><h3>Больше игр на игровых событиях ИТМО</h3><p>Каждый поток — новые студенческие игры для ITMO GameDev Day и других игровых событий университета. Только этот семестр: 11 проектов, 8 релизов.</p></div>
+    </div>
+    <div class="benefit" data-step="2">
+      <span class="ic"><svg class="i"><use href="#i-spark"/></svg></span>
+      <div><h3>Спрос абитуриентов</h3><p>Игры студентов — живая витрина программы: «здесь ты сделаешь свою игру прямо на учёбе».</p></div>
+    </div>
+    <div class="benefit" data-step="3">
+      <span class="ic"><svg class="i"><use href="#i-eye"/></svg></span>
+      <div><h3>Внимание к ИТМО</h3><p>Опубликованные игры с подписью «сделано в ИТМО», сайт курса, выступления и публикации.</p></div>
+    </div>
+    <div class="benefit" data-step="4">
+      <span class="ic"><svg class="i"><use href="#i-flask"/></svg></span>
+      <div><span class="st plan">план</span><h3>Научный результат и методика</h3><p>Данные об эффективности, публикации и готовая методика, которую сможет взять другой преподаватель.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Для кафедры главное — игры. Сейчас на курсе 11 студенческих проектов, 8 из них дошли до релиза; это материал для ITMO GameDev Day и других игровых событий университета.</p>
+    <p>Спрос абитуриентов и внимание к университету — наши ожидания, мы их будем проверять, а не обещаем. Научная часть — тема исследования, по итогам будут данные и публикации.</p>
+  </aside>
+</section>
+
+<section class="slide" data-act="IV" data-title="Что получают студенты">
+  <div class="eyebrow">Акт IV · Что это даёт ИТМО</div>
+  <h2>Что получают студенты</h2>
+  <div class="gains">
+    <div class="card gain" data-step="1"><span class="ic"><svg class="i"><use href="#i-folder"/></svg></span><h3>Портфолио</h3><p>Выпущенная игра вместо отчёта по лабораторной: её можно показать работодателю.</p></div>
+    <div class="card gain" data-step="2"><span class="ic"><svg class="i"><use href="#i-coin"/></svg></span><h3>Возможность заработать</h3><p>Лучшие игры можно довести до публикации на игровых площадках — с рекламой или покупками.</p></div>
+    <div class="card gain" data-step="3"><span class="ic"><svg class="i"><use href="#i-eye"/></svg></span><h3>Внимание индустрии</h3><p>У студентов Школы разработки видеоигр уже есть примеры, когда концепты браузерных игр привлекали внимание.</p></div>
+  </div>
+  <p class="punch" data-step="4">Студент уходит с курса не с оценкой, а с игрой, которую видят другие.</p>
+  <p class="caveat" data-step="2">Заработок — <b>возможность, а не обещание</b>: доходов у студентов курса пока нет.</p>
+  <aside class="notes">
+    <p>Студент получает портфолио — выпущенную игру. Лучшие игры можно довести до публикации на площадках вроде Яндекс Игр, VK Play или itch.io и монетизировать рекламой или покупками. Это возможность, подтверждённых доходов у студентов курса пока нет.</p>
+    <p>У студентов Школы разработки видеоигр уже есть примеры, когда концепты браузерных игр привлекали внимание.</p>
+  </aside>
+</section>
+
+<!-- ================= АКТ V. ЧТО НУЖНО ДЛЯ ПИЛОТА ================= -->
+
+<section class="slide" data-act="V" data-title="Вложения на семестр">
+  <div class="eyebrow">Акт V · Что нужно для пилота</div>
+  <h2>Вложения на самое нужное</h2>
+  <div class="budget">
+    <div class="card budget-card" data-step="1">
+      <div class="total"><b>2 200 000 ₽</b><span>полная стоимость семестра, 6 месяцев</span></div>
+      <div class="stack"><i class="c1" style="width:26.6%"></i><i class="c2" style="width:26.6%"></i><i class="cdev" style="width:35.5%"></i><i class="c4" style="width:4.9%"></i><i class="c3" style="width:3.3%"></i><i class="c5" style="width:1.4%"></i><i class="c6" style="width:1.4%"></i><i class="c7" style="width:0.3%"></i></div>
+      <table class="lines">
+        <tr class="group"><td>Методика · команда на полставки</td><td>1 950 000 ₽</td></tr>
+        <tr class="sub"><td><i class="c1"></i>Геймдизайнер-методист<small>150 000 ₽ в месяц на руки, middle+</small></td><td>585 000 ₽</td></tr>
+        <tr class="sub"><td><i class="c2"></i>Тестировщик игр и методики<small>150 000 ₽ в месяц на руки</small></td><td>585 000 ₽</td></tr>
+        <tr class="sub"><td><i class="cdev"></i>Разработчик сервиса<small>200 000 ₽ в месяц на руки: платформа и развёртывание</small></td><td>780 000 ₽</td></tr>
+        <tr class="group"><td>Сервис и материалы</td><td>250 000 ₽</td></tr>
+        <tr><td><i class="c4"></i>Серверы, хостинг и развёртывание</td><td>108 000 ₽</td></tr>
+        <tr><td><i class="c3"></i>Корпоративная ИИ-подписка для команд</td><td>72 000 ₽</td></tr>
+        <tr><td><i class="c5"></i>Материалы, оценка результатов, мероприятия</td><td>70 000 ₽</td></tr>
+      </table>
+    </div>
+    <div class="card methodist" data-step="2">
+      <span class="ic"><svg class="i"><use href="#i-uni"/></svg></span>
+      <h3>Что получит университет за семестр</h3>
+      <p class="why">Геймдизайнер, тестировщик и разработчик превращают опыт одного преподавателя в сервис, который можно передать кафедре.</p>
+      <ul>
+        <li>Развёрнутый сервис и платформу для курса</li>
+        <li>Проверенные игры студентов: алгоритм, баланс, обучающий эффект</li>
+        <li>Отчёт с данными: чему научились студенты</li>
+        <li>Методику и материалы для кафедры</li>
+        <li>ИИ-места для команд на время проекта</li>
+      </ul>
+    </div>
+  </div>
+  <p class="caveat">Команда на полставки; зарплаты на руки + 30% налоги и накладные, ориентир — медианы hh.ru (геймдизайнер middle 117 тыс., senior 236 тыс.). Остальные строки — из финмодели. Это оценки, а не смета.</p>
+  <aside class="notes">
+    <p>≈ 45 секунд.</p>
+    <p>Что для этого нужно. Полная стоимость семестра — 2 миллиона 200 тысяч. Основное — люди: методист-тестировщик на полную ставку, 150 тысяч в месяц, уровень middle+ геймдизайнера, и разработчик на полставки, который соберёт платформу и развернёт сервис в вузе. Плюс серверы, корпоративная ИИ-подписка для команд — места выдаём на время проекта, — методические материалы, оценка результатов и демонстрации.</p>
+    <p>[→] На выходе — отчёт с данными, проверенные игры, развёрнутый сервис, материалы для кафедры и новые игры к игровым событиям ИТМО.</p>
+  </aside>
+</section>
+
+<section class="slide" data-act="V" data-title="План">
+  <div class="eyebrow">Акт V · Что нужно для пилота</div>
+  <h2>План</h2>
+  <div class="road">
+    <div class="milestone now" data-step="1"><span class="k">1</span><span class="now-tag">Сейчас</span><h3>Апробация</h3><p>Курс уже идёт: 11 проектов, 8 релизов</p></div>
+    <div class="milestone" data-step="2"><span class="k">2</span><h3>Пилот</h3><p>Семестр с методистом-тестировщиком: сбор данных, доработка материалов</p></div>
+    <div class="milestone" data-step="3"><span class="k">3</span><h3>События ИТМО</h3><p>Лучшие игры — на игровых событиях университета</p></div>
+    <div class="milestone" data-step="4"><span class="k">4</span><h3>Внутри ИТМО</h3><p>Другие потоки, кафедры и дисциплины</p></div>
+    <div class="milestone" data-step="5"><span class="k">5</span><h3>Стартап</h3><p>Услуга для других вузов, быстрый рост</p></div>
+  </div>
+  <p class="caveat">Этапы без дат: сроки зависят от результатов пилота.</p>
+  <aside class="notes"><p>Сейчас идёт апробация на курсе. Следующий шаг — пилот-семестр с методистом-тестировщиком и сбором данных. Лучшие игры показываем на игровых событиях ИТМО, затем переносим методику на другие потоки и кафедры и только после этого — в другие вузы.</p></aside>
+</section>
+
+<!-- ================= АКТ VI. ПЕРСПЕКТИВА ================= -->
+
+<section class="slide" data-act="VI" data-title="Планы: стартап">
+  <div class="eyebrow">Акт VI · Перспектива</div>
+  <h2>Планируем развивать как стартап</h2>
+  <div class="svc">
+    <div class="card svc-offer" data-step="1">
+      <div class="svc-price"><b>2 200 000 ₽</b><span>за семестр в вузе — планируемая услуга под ключ</span></div>
+      <ul class="svc-list">
+        <li><svg class="i"><use href="#i-bulb"/></svg>Инструменты для самообучения студентов</li>
+        <li><svg class="i"><use href="#i-compass"/></svg>Реальные задачи для саморазвития</li>
+        <li><svg class="i"><use href="#i-ai"/></svg>Платформа и ИИ-места для команд</li>
+        <li><svg class="i"><use href="#i-server"/></svg>Развёртывание сервиса в вузе</li>
+        <li><svg class="i"><use href="#i-check"/></svg>Тестирование игр студентов</li>
+        <li><svg class="i"><use href="#i-teacher"/></svg>Методика и обучение преподавателей</li>
+      </ul>
+    </div>
+    <div class="growth">
+      <div class="g-col" data-step="2" style="--h:6%"><div class="g-bar"><span>1</span></div><b>Пилот ИТМО</b><small>1-й семестр · 3 человека</small></div>
+      <div class="g-col" data-step="3" style="--h:25%"><div class="g-bar"><span>12</span></div><b>2-й семестр</b><small>3 человека</small></div>
+      <div class="g-col" data-step="4" style="--h:75%"><div class="g-bar"><span>36</span></div><b>2-й учебный год</b><small>6 человек</small></div>
+      <div class="g-col" data-step="5" style="--h:100%"><div class="g-bar"><span>48</span></div><b>3-й учебный год</b><small>9 человек</small></div>
+      <p class="g-caption">план: новых вузов за период · команда — методисты-тестировщики, разработчики, продажи</p>
+    </div>
+  </div>
+  <p class="punch" data-step="6">Планируем расти быстро: технологии развиваются быстрее учебных программ — важно успеть первыми.</p>
+  <aside class="notes">
+    <p>≈ 30 секунд.</p>
+    <p>Дальше мы планируем развивать Play2Learn как стартап — потому что технологии развиваются очень быстро.</p>
+    <p>[→] Планируем дать студентам инструменты для самообучения и реальные задачи для саморазвития, а вузам — услугу под ключ: платформу с ИИ-местами для команд, развёртывание, тестирование игр, методику и обучение преподавателей. Планируемая цена — 2 миллиона 200 тысяч за семестр.</p>
+    <p>[→ ×4] Планируем расти быстро: 12 вузов во втором семестре, 36 во второй учебный год, 48 в третий. Команда вырастет с двух человек до девяти.</p>
+    <p>[→] Быстро — потому что технологии развиваются быстрее учебных программ, и важно успеть первыми.</p>
+  </aside>
+</section>
+
+<section class="slide" data-act="VI" data-title="Куда пойдут деньги">
+  <div class="eyebrow">Акт VI · Перспектива</div>
+  <h2>Куда пойдут деньги</h2>
+  <div class="costs">
+    <div class="card ychart" data-step="1">
+      <div class="t">План: расходы и приход по учебным годам, млн ₽</div>
+      <div class="ybars">
+        <div class="yg"><div class="ycol exp"><i class="c1" style="height:13.5px"></i><i class="c2" style="height:3.8px"></i><i class="c3" style="height:1.4px"></i><i class="c4" style="height:2.4px"></i><em>9</em></div><div class="ycol inc" style="height:52.3px"><em>22</em></div><b>1-й учебный год</b></div>
+        <div class="yg"><div class="ycol exp"><i class="c1" style="height:35.6px"></i><i class="c2" style="height:28px"></i><i class="c3" style="height:5.7px"></i><i class="c4" style="height:8px"></i><em>33</em></div><div class="ycol inc" style="height:209.5px"><em>88</em></div><b>2-й учебный год</b></div>
+        <div class="yg"><div class="ycol exp"><i class="c1" style="height:53px"></i><i class="c2" style="height:56.8px"></i><i class="c3" style="height:8.6px"></i><i class="c4" style="height:13.2px"></i><em>55</em></div><div class="ycol inc" style="height:378.4px"><em>159</em></div><b>3-й учебный год</b></div>
+      </div>
+      <div class="ylegend"><span><i class="c1"></i>Команда</span><span><i class="c2"></i>Серверы и ИИ-места</span><span><i class="c3"></i>Продвижение</span><span><i class="c4"></i>Прочее и резерв</span><span><i class="inc-key"></i>Приход</span></div>
+    </div>
+    <div class="card per-sem" data-step="2">
+      <div class="t">Из чего будут складываться 2,2 млн ₽ за семестр</div>
+      <div class="pbar"><i class="c1" style="width:14.9%"></i><i class="c2" style="width:12.9%"></i><i class="c3" style="width:2.3%"></i><i class="c4" style="width:3.4%"></i><i class="tax" style="width:6%"></i><i class="profit" style="width:60.5%"></i></div>
+      <table class="lines">
+        <tr><td><i class="c1"></i>Команда: методисты-тестировщики, разработчики, продажи</td><td>0,33 млн</td></tr>
+        <tr><td><i class="c2"></i>Серверы и ИИ-места для команд</td><td>0,28 млн</td></tr>
+        <tr><td><i class="c3"></i>Продвижение</td><td>0,05 млн</td></tr>
+        <tr><td><i class="c4"></i>Прочее и резерв</td><td>0,08 млн</td></tr>
+        <tr><td><i class="tax"></i>Налог 6%</td><td>0,13 млн</td></tr>
+        <tr class="sub"><td><i class="profit"></i>Пойдёт на рост</td><td>1,33 млн</td></tr>
+      </table>
+      <p class="small">План на 3 учебных года: 97 млн ₽ расходов на 131 оплаченный семестр.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>≈ 20 секунд.</p>
+    <p>[→] Расходы будут расти вместе с числом вузов: по плану 9 миллионов в первый учебный год, 33 во второй, 55 в третий. Почти поровну — команда и серверы с ИИ-местами для студентов. Приход будет расти быстрее.</p>
+    <p>[→] На один семестр в вузе будет уходить около 740 тысяч расходов и 130 тысяч налога; остальное — 1,3 миллиона — пойдёт на рост.</p>
+  </aside>
+</section>
+
+<section class="slide" data-act="VI" data-title="Окупаемость">
+  <div class="eyebrow">Акт VI · Перспектива</div>
+  <h2>Окупаемость <span class="badge">план на 3 учебных года</span></h2>
+  <div class="kpis" data-step="1">
+    <div class="kpi"><b>2-й семестр</b><span>ожидаемая окупаемость — уже в 1-й учебный год</span></div>
+    <div class="kpi"><b>≈ 1,8 млн ₽</b><span>понадобится сверх оплаты ИТМО</span></div>
+    <div class="kpi"><b>2,2 млн ₽</b><span>планируемая цена семестра</span></div>
+    <div class="kpi"><b>79 вузов</b><span>планируем к концу 3-го года</span></div>
+  </div>
+  <div class="fin">
+    <div class="card chart-card" data-step="2">
+      <div class="t">Деньги нарастающим итогом, план на 3 учебных года<small>по месяцам</small></div>
+      <svg id="cash" role="img" aria-label="График: приход нарастающим итогом обгоняет расходы во 2-м семестре; за 3 учебных года приход около 270 млн рублей, расходы около 97 млн рублей."></svg>
+    </div>
+    <div class="side-fin" data-step="3">
+      <div class="card">
+        <h3>Расходы за 3 года — около 97 млн ₽</h3>
+        <div class="stack"><i class="c1" style="width:44.4%"></i><i class="c2" style="width:38.6%"></i><i class="c3" style="width:6.8%"></i><i class="c4" style="width:10.2%"></i></div>
+        <div class="stack-legend">
+          <div><i class="c1"></i><span>Команда: до 9 человек</span><b>43,0 млн</b></div>
+          <div><i class="c2"></i><span>Серверы и ИИ-места для вузов</span><b>37,4 млн</b></div>
+          <div><i class="c3"></i><span>Продвижение</span><b>6,6 млн</b></div>
+          <div><i class="c4"></i><span>Прочее и резерв 10%</span><b>9,9 млн</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <ul class="facts">
+          <li><b>Оплата — за семестр вперёд</b>, курс — раз в год</li>
+          <li><b>Закладываем продление 70%</b> договоров в год</li>
+          <li><b>Если продаж будет вдвое меньше</b> — тоже 2-й семестр, <b>семестр без продаж</b> — 3-й</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="caveat">Это план и расчёт по допущениям (README), а не продажи. Зарплаты: методист-тестировщик 150 тыс., разработчик 200 тыс., продажи 120 тыс. ₽ на руки + 30%. 1-й семестр стоит 2,2 млн, ИТМО платит 1,33 млн.</p>
+  <aside class="notes">
+    <p>≈ 25 секунд.</p>
+    <p>[→] Вузы будут платить за семестр вперёд, поэтому окупаемость ожидаем уже во втором семестре — в первый учебный год. Сверх оплаты ИТМО понадобится около 1,8 миллиона рублей.</p>
+    <p>[→] Главный риск — скорость продаж. Но даже если продаж будет вдвое меньше, окупаемость останется во втором семестре, а если целый семестр продаж не будет — сдвинется на третий.</p>
+  </aside>
+</section>
+
+<section class="slide theme-cover promo-slide" data-act="VI" data-title="Акция для ИТМО">
+  <div class="promo-ribbon"><span>Акция</span> только для ИТМО · первый партнёр</div>
+  <h2>Специальное предложение для ИТМО</h2>
+  <div class="deal">
+    <div class="coupon">
+      <div class="coupon-top"><span>Купон партнёра-основателя</span><span>№ 001</span></div>
+      <div class="coupon-what">Семестр Play2Learn под ключ</div>
+      <div class="coupon-old"><s>2 200 000 ₽</s><span>полная цена для вузов</span></div>
+      <div class="coupon-new" data-step="1">1 330 000 ₽</div>
+      <div class="coupon-foot">Методика · сервис · ИИ-места для команд · сопровождение</div>
+      <div class="stamp" data-step="2">Навсегда</div>
+    </div>
+    <div class="deal-side">
+      <div class="burst" data-step="1"><svg viewBox="0 0 200 200" aria-hidden="true"><polygon points="100.0,2.0 115.6,21.5 137.5,9.5 144.4,33.5 169.3,30.7 166.5,55.6 190.5,62.5 178.5,84.4 198.0,100.0 178.5,115.6 190.5,137.5 166.5,144.4 169.3,169.3 144.4,166.5 137.5,190.5 115.6,178.5 100.0,198.0 84.4,178.5 62.5,190.5 55.6,166.5 30.7,169.3 33.5,144.4 9.5,137.5 21.5,115.6 2.0,100.0 21.5,84.4 9.5,62.5 33.5,55.6 30.7,30.7 55.6,33.5 62.5,9.5 84.4,21.5"/></svg><span>−40%</span></div>
+      <ul class="perks" data-step="3">
+        <li>Скидка 40% на пилот</li>
+        <li>Цена закрепляется навсегда</li>
+        <li>ИТМО — витрина для других вузов</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>≈ 25 секунд.</p>
+    <p>А теперь про ИТМО. Для ИТМО — акция, как для первого партнёра. Полная цена семестра — 2 миллиона 200 тысяч.</p>
+    <p>[→] Для ИТМО — 1 миллион 330 тысяч, скидка 40%.</p>
+    <p>[→] И эта цена останется для ИТМО навсегда.</p>
+    <p>[→] А игры студентов ИТМО станут витриной услуги для других вузов.</p>
+  </aside>
+</section>
+
+<section class="slide theme-cover finale" data-act="VI" data-title="Миссия">
+  <div class="eyebrow">Миссия</div>
+  <p class="mission">Мы не просто готовим людей к существующим рабочим местам. Мы готовим людей, способных создавать новые возможности.</p>
+  <h1 data-step="1">Мы создаём поколение создателей.</h1>
+  <p class="sub" data-step="1"><b>Play2Learn</b> — образование на опережение</p>
+  <aside class="notes"><p>Миссия: создавать образовательную среду, в которой каждый студент может стать создателем. Видение: образование, которое не просто отвечает на изменения технологического мира, а опережает их.</p></aside>
+</section>
+
+  <div class="controls">
+    <button id="menu" type="button" aria-pressed="true" title="Меню разделов (M)" aria-label="Меню разделов"><svg class="i"><use href="#i-menu"/></svg></button>
+    <button id="notes" type="button" aria-pressed="false" title="Речь (N)">N</button>
+    <button id="fullscreen" type="button" aria-pressed="false" title="Во весь экран (F)" aria-label="Во весь экран"><svg class="i"><use href="#i-full"/></svg></button>
+    <button id="prev" type="button" title="Назад (←)" aria-label="Назад">←</button>
+    <button id="next" type="button" title="Далее (→)" aria-label="Далее">→</button>
+  </div>
+  <div class="progress"><i></i></div>
+</div>
+</div>
+<div class="notes-panel" hidden></div>
+</main>
+
+<script src="js/finance-data.js?v=4"></script>
+<script src="js/finance-chart.js?v=6"></script>
+<script src="js/deck.js?v=3"></script>
+</body>
+</html>

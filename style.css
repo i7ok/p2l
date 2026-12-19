@@ -935,3 +935,10 @@ body[data-prev="cover"] .slide.active:not(.theme-cover) [data-in] { animation-de
 .js .topic-flow li[data-step], .js .topic-author[data-step] { transition: opacity 1s ease, transform 1s var(--ease); transform: translateY(24px); }
 .js .topic-flow li[data-step].on, .js .topic-author[data-step].on { transform: none; }
 .topic-flow li + li[data-step]::before { opacity: inherit; }
+/* Рост по шести семестрам */
+.growth.six { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.growth.six .g-col b { font-size: 22px; }
+.growth.six .g-col small { font-size: 17px; }
+.growth.six .g-bar span { font-size: 32px; }
+.growth.six .g-bar { height: max(var(--h), 44px); }
+.growth.six .g-col:first-child .g-bar span { top: 4px; font-size: 26px; }

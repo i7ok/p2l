@@ -74,6 +74,26 @@
     });
   });
 
+  // Общий надзаголовок раздела: если у соседних слайдов он одинаковый («Планы на развитие»),
+  // он стоит на месте и не мигает при смене слайда — его рисует один общий элемент поверх сцены.
+  const sectionLabel = document.createElement('div');
+  sectionLabel.className = 'section-label';
+  sectionLabel.setAttribute('aria-hidden', 'true');
+  stage.appendChild(sectionLabel);
+  const eyebrowText = sl => { const e = sl.querySelector(':scope > .eyebrow'); return e && !sl.classList.contains('theme-cover') ? clean(e) : ''; };
+  slides.forEach((sl, i) => {
+    const t = eyebrowText(sl);
+    if (t && ((i > 0 && eyebrowText(slides[i - 1]) === t) || (i < slides.length - 1 && eyebrowText(slides[i + 1]) === t))) {
+      sl.classList.add('shared-eyebrow');
+      sl.dataset.section = t;
+    }
+  });
+  function syncSection(sl) {
+    const t = sl.dataset.section || '';
+    if (t) sectionLabel.textContent = t;
+    sectionLabel.classList.toggle('on', !!t);
+  }
+
   function applySteps(slide, s) {
     slide.querySelectorAll('[data-step]').forEach(el => {
       el.classList.toggle('on', (parseInt(el.dataset.step, 10) || 0) <= s);
@@ -128,6 +148,7 @@
       const hash = '#' + (n + 1);
       if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
       document.title = info[n].title + ' · ' + baseTitle;
+      syncSection(slides[n]);
       document.dispatchEvent(new CustomEvent('slidechange', { detail: { index: n, slide: slides[n] } }));
     }
     step = s;

@@ -913,3 +913,20 @@ body[data-prev="cover"] .slide.active:not(.theme-cover) [data-in] { animation-de
 .light-hook .big-line { margin-top: 38px; font-size: 48px; }
 .light-hook .meta { position: absolute; left: 120px; bottom: 64px; font-size: 24px; color: var(--muted); }
 .light-hook h1 { max-width: 1680px; text-wrap: wrap; }
+
+/* ---------- Общий надзаголовок раздела: не мигает между слайдами ---------- */
+.shared-eyebrow > .eyebrow { visibility: hidden; animation: none !important; }
+.section-label { position: absolute; z-index: 2; top: 150px; left: 120px; display: flex; align-items: center; gap: 16px; font-size: 20px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--violet); opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.section-label::before { content: ""; flex: none; width: 44px; height: 4px; border-radius: 2px; background: currentColor; opacity: .8; }
+.section-label.on { opacity: 1; }
+
+/* ---------- Миссия — светлый слайд ---------- */
+.light-finale .mission { color: var(--muted); }
+.light-finale h1 { color: var(--ink); }
+.light-finale h1::after { content: ""; display: block; width: 120px; height: 8px; margin-top: 36px; border-radius: 4px; background: var(--violet); }
+.light-finale .meta { position: absolute; left: 120px; bottom: 64px; font-size: 24px; color: var(--muted); }
+.light-finale .meta b { color: var(--violet); }
+
+/* ---------- Full presentation — маленькая незаметная ссылка внизу ---------- */
+.full-btn { position: absolute; right: 120px; bottom: 60px; margin: 0; padding: 8px 14px; border-radius: 10px; background: transparent; box-shadow: none; color: rgba(255, 255, 255, .55); font-size: 20px; font-weight: 600; letter-spacing: 0; }
+.full-btn:hover { transform: none; box-shadow: none; color: #fff; background: rgba(255, 255, 255, .1); }

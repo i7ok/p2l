@@ -952,3 +952,4 @@ body[data-prev="cover"] .slide.active:not(.theme-cover) [data-in] { animation-de
 .growth.six .g-col small { align-self: start; }
 .growth.six .g-col:first-child .g-bar span { top: 6px; font-size: 24px; }
 .growth.six::after { content: none; }
+

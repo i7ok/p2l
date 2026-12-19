@@ -1,7 +1,7 @@
 /* Навигация презентации.
  * Слайды — <section class="slide" data-act="I" data-title="...">. Если на странице есть <nav id="nav">, меню слева строится из них само.
  * Шаги: элементы с data-step="k" появляются сами, по одному в секунду, как только слайд открылся.
- * «Далее» (→, пробел) до конца шагов сразу показывает все оставшиеся, после — переключает слайд. Заметки к слайду — <aside class="notes">, показываются по N.
+ * «Далее» (→, пробел, клик мышью по экрану) до конца шагов сразу показывает все оставшиеся, после — переключает слайд. Заметки к слайду — <aside class="notes">, показываются по N.
  * Адрес #5 открывает пятый слайд. Работает из файла (file://) без сервера. */
 (() => {
   'use strict';
@@ -226,12 +226,17 @@
   btn('notes').addEventListener('click', click(toggleNotes));
   btn('fullscreen').addEventListener('click', click(toggleFullscreen));
   if (btn('menu')) btn('menu').addEventListener('click', click(toggleMenu));
-  // На телефоне меню закрывается касанием по сцене
-  document.querySelector('.main').addEventListener('click', e => {
-    if (document.body.classList.contains('nav-open') && !e.target.closest('#menu')) {
-      document.body.classList.remove('nav-open');
-      syncMenuBtn();
+  // Клик мышью в любом месте экрана — следующий слайд (как →).
+  // Ссылки, кнопки и панель речи работают как обычно; открытое на телефоне меню клик просто закрывает.
+  document.querySelector('main.main').addEventListener('click', e => {
+    if (e.button !== 0) return;
+    if (document.body.classList.contains('nav-open')) {
+      if (!e.target.closest('#menu')) { document.body.classList.remove('nav-open'); syncMenuBtn(); }
+      return;
     }
+    if (e.target.closest('a, button, input, textarea, select, video, .notes-panel, .controls')) return;
+    if (window.getSelection && String(window.getSelection())) return;   // выделяли текст — не листаем
+    next();
   });
 
   // Кнопки внизу видны, только пока двигают мышью: на проекторе ничего лишнего

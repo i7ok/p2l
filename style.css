@@ -567,15 +567,15 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 @keyframes pop { from { transform: scale(.2) rotate(-30deg); opacity: 0; } }
 
 /* ---------- Стартап: услуга ---------- */
-.svc { display: grid; grid-template-columns: 640px 1fr; gap: 44px; margin-top: 16px; align-items: stretch; }
-.svc-offer { padding: 32px 36px; }
-.svc-price b { display: block; font-size: 64px; font-weight: 800; letter-spacing: -.045em; color: var(--violet); line-height: 1.05; }
+.svc { display: grid; grid-template-columns: 660px 1fr; gap: 44px; margin-top: 10px; align-items: stretch; }
+.svc-offer { padding: 26px 32px; }
+.svc-price b { display: block; font-size: 58px; font-weight: 800; letter-spacing: -.045em; color: var(--violet); line-height: 1.05; }
 .svc-price span { font-size: 24px; color: var(--muted); }
-.svc-list { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
-.svc-list li { display: flex; align-items: center; gap: 18px; font-size: 27px; font-weight: 650; }
-.svc-list svg { flex: none; width: 46px; height: 46px; padding: 9px; border-radius: 12px; background: var(--violet-soft); color: var(--violet); }
+.svc-list { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.svc-list li { display: flex; align-items: center; gap: 16px; font-size: 25px; line-height: 1.2; font-weight: 650; }
+.svc-list svg { flex: none; width: 42px; height: 42px; padding: 8px; border-radius: 12px; background: var(--violet-soft); color: var(--violet); }
 .growth { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: end; padding: 10px 0 52px; }
-.g-col { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; height: 420px; text-align: center; }
+.g-col { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; height: 400px; text-align: center; }
 .g-bar { position: relative; height: max(var(--h), 56px); border-radius: 16px 16px 6px 6px; background: linear-gradient(180deg, var(--violet-2), var(--violet)); transform-origin: bottom; }
 .js .g-col .g-bar { transform: scaleY(0); transition: transform .8s var(--ease); }
 .js .g-col.on .g-bar { transform: none; }
@@ -585,7 +585,7 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .g-col:first-child .g-bar { background: var(--violet-mid); }
 .g-col:first-child .g-bar span { color: var(--violet); top: 8px; font-size: 32px; }
 .g-caption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; font-size: 19px; color: var(--dim); text-align: center; }
-.svc + .punch { margin-top: 28px; font-size: 32px; }
+.svc + .punch { margin-top: 22px; font-size: 30px; }
 
 /* ---------- Расходы ---------- */
 .costs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 10px; }

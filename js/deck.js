@@ -112,6 +112,8 @@
     if (n === current && s === step) return;
     const entered = n !== current;
     if (n !== current) {
+      // откуда пришли: после фиолетового слайда светлый ждёт, пока уйдёт фон
+      document.body.dataset.prev = current >= 0 && slides[current].classList.contains('theme-cover') ? 'cover' : 'light';
       if (current >= 0) {
         slides[current].classList.remove('active');
         slides[current].setAttribute('aria-hidden', 'true');

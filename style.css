@@ -787,3 +787,45 @@ body.ui .controls, .controls:focus-within { opacity: 1; transform: none; }
 .ctrl-link { display: flex; align-items: center; height: 56px; padding: 0 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--violet); font-size: 20px; font-weight: 700; text-decoration: none; }
 .ctrl-link:hover { background: var(--violet-soft); }
 @media (prefers-reduced-motion: reduce) { .slide.active { animation: none; } }
+
+/* ================= Фон на весь экран, без полей =================
+   Содержимое слайда остаётся в кадре 16:9 по центру, а фон рисуется на всё окно:
+   светлый — с мягким свечением и точками, фиолетовый — с подсветкой и штриховкой.
+   Слайды прозрачные, фон переключается плавно вместе со слайдом. */
+.stage, .stage:has(.theme-cover.active), .slide, .slide:not(.theme-cover), .theme-cover { background: transparent; }
+.stage { overflow: visible; }
+.slide:not(.theme-cover)::before, .theme-cover::after { display: none; }
+.main, body:has(.theme-cover.active) .main { background: var(--paper); }
+.main::before, .main::after, .viewport::before, .viewport::after { content: ""; position: absolute; pointer-events: none; transition: opacity .5s ease; }
+.main::before { inset: 0;
+  background:
+    radial-gradient(70vw 75vh at 104% -8%, rgba(122, 46, 224, .13), transparent 62%),
+    radial-gradient(60vw 70vh at -6% 108%, rgba(96, 8, 196, .08), transparent 60%),
+    var(--paper); }
+.main::after { inset: 0; opacity: 0;
+  background:
+    radial-gradient(55vw 70vh at 88% 8%, rgba(255, 255, 255, .16), transparent 60%),
+    radial-gradient(50vw 70vh at 6% 96%, rgba(255, 90, 200, .20), transparent 62%),
+    linear-gradient(133deg, #2d0367, #5507b6 55%, #7a12d0); }
+body:has(.theme-cover.active) .main::after { opacity: 1; }
+.viewport { z-index: 1; }
+/* точки — в правом верхнем углу окна, только на светлых слайдах */
+.viewport::before { inset: 0; z-index: -1;
+  background-image: radial-gradient(rgba(96, 8, 196, .16) 1.6px, transparent 1.8px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(48vw 58vh at 100% 0%, #000, transparent 70%);
+  mask-image: radial-gradient(48vw 58vh at 100% 0%, #000, transparent 70%); }
+body:has(.theme-cover.active) .viewport::before { opacity: 0; }
+/* штриховка — в правом нижнем углу окна, только на фиолетовых слайдах */
+.viewport::after { right: 0; bottom: 0; z-index: -1; width: min(46vw, 82vh); aspect-ratio: 1; opacity: 0;
+  background: repeating-linear-gradient(135deg, #f1cfff 0 46px, transparent 46px 87.68px) 0 0 / 124px 124px;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+body:has(.theme-cover.active) .viewport::after { opacity: .16; }
+
+/* Полоса прогресса — по низу окна, а не кадра */
+.progress { z-index: 2; height: 5px; }
+body:has(.theme-cover.active) .progress { background: rgba(255, 255, 255, .12); }
+body:has(.theme-cover.active) .progress i { background: #fff; }
+.stamp { font-size: 34px; letter-spacing: .08em; }
+.coupon-foot b { color: #e5484d; }
+.stamp { top: 120px; right: 40px; }

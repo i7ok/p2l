@@ -930,3 +930,8 @@ body[data-prev="cover"] .slide.active:not(.theme-cover) [data-in] { animation-de
 /* ---------- Full presentation — маленькая незаметная ссылка внизу ---------- */
 .full-btn { position: absolute; right: 120px; bottom: 60px; margin: 0; padding: 8px 14px; border-radius: 10px; background: transparent; box-shadow: none; color: rgba(255, 255, 255, .55); font-size: 20px; font-weight: 600; letter-spacing: 0; }
 .full-btn:hover { transform: none; box-shadow: none; color: #fff; background: rgba(255, 255, 255, .1); }
+
+/* Тема работы: блоки проявляются плавно, по секунде каждый */
+.js .topic-flow li[data-step], .js .topic-author[data-step] { transition: opacity 1s ease, transform 1s var(--ease); transform: translateY(24px); }
+.js .topic-flow li[data-step].on, .js .topic-author[data-step].on { transform: none; }
+.topic-flow li + li[data-step]::before { opacity: inherit; }

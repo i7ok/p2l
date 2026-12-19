@@ -156,7 +156,8 @@
     btn('prev').disabled = current === 0 && step === 0;
     btn('next').disabled = current === slides.length - 1 && step === info[current].steps;
     renderNotes();
-    if (entered && s === 0 && info[current].steps > 0) auto = setTimeout(autoStep, 200);
+    // первый шаг — почти сразу; на слайде можно задать свою паузу: data-first-step="1200" (мс)
+    if (entered && s === 0 && info[current].steps > 0) auto = setTimeout(autoStep, parseInt(slides[current].dataset.firstStep, 10) || 200);
   }
 
   const next = () => step < info[current].steps ? go(current, info[current].steps) : go(current + 1, 0);

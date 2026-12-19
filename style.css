@@ -891,3 +891,25 @@ body[data-prev="cover"] .slide.active:not(.theme-cover) [data-in] { animation-de
 .topic-flow li:last-child { background: var(--violet); color: #fff; }
 .topic-flow li:last-child .ic { background: rgba(255, 255, 255, .16); color: #fff; }
 .topic-author { position: absolute; left: 120px; bottom: 64px; font-size: 24px; color: var(--muted); }
+
+/* ---------- Тема работы — фиолетовый титул ---------- */
+.theme-cover.topic-slide .eyebrow { color: var(--on-cover-hi); }
+.theme-cover .topic-title { color: #fff; border-left-color: #ffcf5c; }
+.theme-cover .topic-flow li { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .22); color: #fff; box-shadow: none; }
+.theme-cover .topic-flow .ic { background: rgba(255, 255, 255, .16); color: #fff; }
+.theme-cover .topic-flow li + li::before { color: var(--on-cover-hi); }
+.theme-cover .topic-flow li:last-child { background: #fff; color: var(--violet); }
+.theme-cover .topic-flow li:last-child .ic { background: var(--violet-soft); color: var(--violet); }
+.theme-cover .topic-author { color: var(--on-cover); }
+
+/* ---------- Идея — светлый слайд ---------- */
+.light-hook { display: none; flex-direction: column; justify-content: center; padding-bottom: 140px; }
+.light-hook.active { display: flex; }
+.light-hook h1 { max-width: 1500px; font-size: 82px; color: var(--ink); }
+.light-hook h1 span { display: block; color: var(--violet); }
+.light-hook .task-pair { margin-top: 50px; grid-template-columns: 1fr 100px 1.25fr; }
+.light-hook .task { padding: 28px 34px; }
+.light-hook .task q { font-size: 38px; }
+.light-hook .big-line { margin-top: 38px; font-size: 48px; }
+.light-hook .meta { position: absolute; left: 120px; bottom: 64px; font-size: 24px; color: var(--muted); }
+.light-hook h1 { max-width: 1680px; text-wrap: wrap; }

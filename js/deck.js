@@ -1,7 +1,7 @@
 /* Навигация презентации.
  * Слайды — <section class="slide" data-act="I" data-title="...">. Меню слева строится из них само.
- * Шаги: элементы с data-step="k" появляются по «Далее» (→, пробел); после последнего шага «Далее»
- * переключает слайд. Заметки к слайду — <aside class="notes">, показываются по N.
+ * Шаги: элементы с data-step="k" появляются сами, по одному в секунду, как только слайд открылся.
+ * «Далее» (→, пробел) до конца шагов сразу показывает все оставшиеся, после — переключает слайд. Заметки к слайду — <aside class="notes">, показываются по N.
  * Адрес #5 открывает пятый слайд. Работает из файла (file://) без сервера. */
 (() => {
   'use strict';
@@ -93,10 +93,24 @@
     });
   }
 
-  function go(n, s) {
+  // Автопоказ шагов: первый — сразу после входа на слайд, дальше по одному в секунду
+  const STEP_MS = 1000;
+  let auto = null;
+  function stopAuto() { clearTimeout(auto); auto = null; }
+  function autoStep() {
+    auto = null;
+    if (step < info[current].steps) {
+      go(current, step + 1, true);
+      if (step < info[current].steps) auto = setTimeout(autoStep, STEP_MS);
+    }
+  }
+
+  function go(n, s, fromAuto) {
+    if (!fromAuto) stopAuto();
     n = Math.min(Math.max(Number(n) || 0, 0), slides.length - 1);
     s = Math.min(Math.max(Number(s) || 0, 0), info[n].steps);
     if (n === current && s === step) return;
+    const entered = n !== current;
     if (n !== current) {
       if (current >= 0) {
         slides[current].classList.remove('active');
@@ -119,10 +133,11 @@
     btn('prev').disabled = current === 0 && step === 0;
     btn('next').disabled = current === slides.length - 1 && step === info[current].steps;
     renderNotes();
+    if (entered && s === 0 && info[current].steps > 0) auto = setTimeout(autoStep, 200);
   }
 
-  const next = () => step < info[current].steps ? go(current, step + 1) : go(current + 1, 0);
-  const prev = () => step > 0 ? go(current, step - 1) : (current > 0 ? go(current - 1, info[current - 1].steps) : null);
+  const next = () => step < info[current].steps ? go(current, info[current].steps) : go(current + 1, 0);
+  const prev = () => current > 0 ? go(current - 1, info[current - 1].steps) : go(0, 0);
 
   function toggleNotes() {
     notesPanel.hidden = !notesPanel.hidden;

@@ -1,4 +1,4 @@
-/* График слайда «Окупаемость»: приход и расходы нарастающим итогом по месяцам.
+/* График слайда «Окупаемость»: выручка и расходы нарастающим итогом по месяцам.
    Данные — window.FINANCE из finance-data.js (стартап-сценарий, см. README и model/). */
 (() => {
   'use strict';
@@ -54,6 +54,6 @@
   el('text', { class: 'mark-label', x: x(pb) + 12, y: T + 56 }, 'Окупаемость · ' + Math.ceil(pb / 6) + '-й семестр');
 
   const last = F.months;
-  el('text', { class: 'line-label', x: x(last) - 4, y: y(F.incomeCum[last - 1]) - 14, 'text-anchor': 'end', style: 'fill:#6008c4' }, 'Приход: ' + mln(F.incomeCum[last - 1]) + ' ₽');
+  el('text', { class: 'line-label', x: x(last) - 4, y: y(F.incomeCum[last - 1]) - 14, 'text-anchor': 'end', style: 'fill:#6008c4' }, 'Выручка: ' + mln(F.incomeCum[last - 1]) + ' ₽');
   el('text', { class: 'line-label', x: x(last) - 4, y: y(F.expensesCum[last - 1]) + 78, 'text-anchor': 'end', style: 'fill:#3b2a52' }, 'Расходы: ' + mln(F.expensesCum[last - 1]) + ' ₽');
 })();

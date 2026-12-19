@@ -247,6 +247,9 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .cover .meta { position: absolute; left: 120px; bottom: 64px; font-size: 24px; line-height: 1.5; color: var(--on-cover); }
 .cover .meta b { color: #fff; }
 
+.thanks h1 { font-size: 150px; }
+.thanks .sub { margin-top: 40px; }
+
 /* ---------- 2. Вчера — сегодня — завтра ---------- */
 .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 100px; counter-reset: t; }
 .timeline > div { position: relative; padding: 36px 40px 40px; border-top: 6px solid var(--violet-mid); }

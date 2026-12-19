@@ -11,7 +11,7 @@ half = M.run(new=[x * .5 for x in M.NEW]); none2 = M.run(new=[0, 0] + M.NEW[2:])
 print('по семестрам:')
 for s in range(6):
     seg = rows[s*6:(s+1)*6]
-    print(f"  {s+1}: новых {M.NEW[s]:>2}, вузов с услугой к концу {seg[-1]['active']:.1f}, людей {sum(rr[s] for _, rr in M.TEAM.values()):.1f}")
+    print(f"  {s+1}: новых предметов {M.NEW[s]:>2}, предметов с услугой к концу {seg[-1]['active']:.1f}, людей {sum(rr[s] for _, rr in M.TEAM.values()):.1f}")
 years = []
 for y in range(3):
     seg = rows[y*12:(y+1)*12]
@@ -32,7 +32,7 @@ for s in range(6):
         while st + 12 * k + 1 <= 36:
             cohort_paid += n * M.RENEW ** k; k += 1
 paid = 3 + cohort_paid
-print(f"3 года: расходы {tot['exp']/1e6:.1f}, выручка {tot['inc']/1e6:.1f}, оплаченных семестров {paid:.1f}")
+print(f"3 года: расходы {tot['exp']/1e6:.1f}, выручка {tot['inc']/1e6:.1f}, оплаченных юнитов (предмет × семестр) {paid:.1f}")
 per = {k: tot[k] / paid for k in ['team', 'var', 'mk', 'other']}
 print('на один семестр:', {k: round(v) for k, v in per.items()}, 'итого', round(sum(per.values())))
 print('окупаемость: месяц', r['pay'], 'семестр', sem(r['pay']), '| нужно сверх ИТМО', round(r['need']), '| вдвое меньше продаж — семестр', sem(half['pay']), '| без продаж во 2-м семестре — семестр', sem(none2['pay']))
@@ -41,7 +41,7 @@ d = dict(months=36, price=M.PRICE, itmoPrice=M.ITMO_PRICE, payback=r['pay'], nee
          balance=[round(x['bal']) for x in rows], active=[round(x['active'], 1) for x in rows])
 out = os.path.join(os.path.dirname(__file__), '..', 'js', 'finance-data.js')
 open(out, 'w').write('''/* Play2Learn как стартап-услуга: 36 месяцев (6 семестров), плавный рост.
-   Считает model/semesters.py (python3 model/export_semesters.py): цена 2,2 млн ₽ за семестр в вузе
-   (вуз запускает курс раз в год), ИТМО — 1,33 млн ₽, новых вузов по семестрам 0/4/6/8/10/12,
+   Считает model/semesters.py (python3 model/export_semesters.py): юнит — 1 предмет в 1 семестр за 2,2 млн ₽
+   (предмет идёт раз в год), ИТМО — 1,33 млн ₽, новых предметов по семестрам 0/4/6/8/10/12,
    продление 70%, оплата вперёд с лагом 1 мес. Это учебные гипотезы, не продажи. */
 window.FINANCE = ''' + json.dumps(d, ensure_ascii=False) + ';\n')

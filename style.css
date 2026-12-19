@@ -956,3 +956,8 @@ body[data-prev="cover"] .slide.active:not(.theme-cover) [data-in] { animation-de
 
 /* KPI-карточки делят ширину поровну, сколько бы их ни было */
 .kpis { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+
+/* Третья цифра на слайде «Это уже работает» — гемы */
+.stat.gem { display: flex; align-items: center; gap: 12px; background: #fffaf0; border-color: rgba(245, 179, 1, .45); }
+.stat.gem .gstar { position: static; width: 34px; height: 34px; font-size: 22px; }
+.stat.gem b { margin-right: 0; color: #b07800; }

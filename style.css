@@ -942,3 +942,13 @@ body[data-prev="cover"] .slide.active:not(.theme-cover) [data-in] { animation-de
 .growth.six .g-bar span { font-size: 32px; }
 .growth.six .g-bar { height: max(var(--h), 44px); }
 .growth.six .g-col:first-child .g-bar span { top: 4px; font-size: 26px; }
+
+/* Столбцы роста: общая нижняя линия, высота строго пропорциональна числу, подписи в одну строку */
+.growth.six { align-items: stretch; padding-bottom: 46px; border-bottom: 0; }
+.growth.six .g-col { display: grid; grid-template-rows: minmax(0, 1fr) 34px 22px; height: 430px; align-items: end; text-align: center; }
+.growth.six .g-bar { align-self: end; height: var(--h); min-height: 40px; border-radius: 14px 14px 4px 4px; }
+.growth.six .g-col b, .growth.six .g-col small { margin: 0; white-space: nowrap; }
+.growth.six .g-col b { align-self: end; }
+.growth.six .g-col small { align-self: start; }
+.growth.six .g-col:first-child .g-bar span { top: 6px; font-size: 24px; }
+.growth.six::after { content: none; }

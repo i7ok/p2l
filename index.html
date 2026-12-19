@@ -7,9 +7,12 @@
 <meta name="description" content="Play2Learn: обучение через создание образовательных игр. Философия, метод, продукт и финансовая модель.">
 <meta name="theme-color" content="#6008c4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236008c4'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='15' fill='white' text-anchor='middle'%3EP2L%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
-<body>
+<body class="no-side">
 
 <!-- Пиктограммы -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -36,16 +39,6 @@
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
 </svg>
-
-<aside class="side" aria-label="Разделы презентации">
-  <a class="side-head" href="#1">
-    <div class="wordmark">Play<span>2</span>Learn</div>
-    <small>Питч для ИТМО · 3 минуты</small>
-  </a>
-  <nav id="nav"></nav>
-  <a class="alt-link" href="full.html">Full presentation →</a>
-  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> шаги · <kbd>F</kbd> весь экран<br><kbd>N</kbd> речь · <kbd>M</kbd> меню</div>
-</aside>
 
 <main class="main">
 <div class="viewport">
@@ -258,7 +251,7 @@
     <div class="coupon">
       <div class="coupon-top"><span>Купон партнёра-основателя</span><span>№ 001</span></div>
       <div class="coupon-what">Семестр Play2Learn под ключ</div>
-      <div class="coupon-old"><s>2 200 000 ₽</s><span>полная цена для вузов</span></div>
+      <div class="coupon-old"><s>2 200 000 ₽</s><span>полная цена</span></div>
       <div class="coupon-new" data-step="1">1 330 000 ₽</div>
       <div class="coupon-foot">Методика · сервис · ИИ-места для команд · сопровождение</div>
       <div class="stamp" data-step="2">Навсегда</div>
@@ -335,14 +328,14 @@
   <div class="eyebrow">Play2Learn · образование на опережение</div>
   <h1>Спасибо <span>за внимание!</span></h1>
   <p class="sub">Будем рады вопросам</p>
-  <p class="meta"><b>Илья Савенок</b> · ИТМО, Школа разработки видеоигр<br>Презентация: i7ok.github.io/p2l · игры студентов: i7ok.github.io/play2learn</p>
+  <p class="meta"><b>Илья Савенок</b> · ИТМО, Школа разработки видеоигр<br>Full presentation: i7ok.github.io/p2l/full.html · игры студентов: i7ok.github.io/play2learn</p>
   <aside class="notes">
     <p>Спасибо за внимание! Готов ответить на вопросы.</p>
   </aside>
 </section>
 
   <div class="controls">
-    <button id="menu" type="button" aria-pressed="true" title="Меню разделов (M)" aria-label="Меню разделов"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="ctrl-link" href="full.html" title="Полная презентация">Full presentation</a>
     <button id="notes" type="button" aria-pressed="false" title="Речь (N)">N</button>
     <button id="fullscreen" type="button" aria-pressed="false" title="Во весь экран (F)" aria-label="Во весь экран"><svg class="i"><use href="#i-full"/></svg></button>
     <button id="prev" type="button" title="Назад (←)" aria-label="Назад">←</button>
@@ -370,6 +363,6 @@ document.querySelectorAll('.gems figure.rainbow').forEach(fig => {
 </script>
 <script src="js/finance-data.js?v=4"></script>
 <script src="js/finance-chart.js?v=7"></script>
-<script src="js/deck.js?v=4"></script>
+<script src="js/deck.js?v=5"></script>
 </body>
 </html>

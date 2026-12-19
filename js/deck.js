@@ -1,5 +1,5 @@
 /* Навигация презентации.
- * Слайды — <section class="slide" data-act="I" data-title="...">. Меню слева строится из них само.
+ * Слайды — <section class="slide" data-act="I" data-title="...">. Если на странице есть <nav id="nav">, меню слева строится из них само.
  * Шаги: элементы с data-step="k" появляются сами, по одному в секунду, как только слайд открылся.
  * «Далее» (→, пробел) до конца шагов сразу показывает все оставшиеся, после — переключает слайд. Заметки к слайду — <aside class="notes">, показываются по N.
  * Адрес #5 открывает пятый слайд. Работает из файла (file://) без сервера. */
@@ -40,7 +40,7 @@
   // ---------- Меню ----------
   const links = [];
   let lastAct = null;
-  info.forEach((sl, i) => {
+  if (nav) info.forEach((sl, i) => {
     if (sl.act && sl.act !== lastAct) {
       const label = document.createElement('div');
       label.className = 'act-label';
@@ -120,7 +120,7 @@
       slides[n].classList.add('active');
       slides[n].removeAttribute('aria-hidden');
       links.forEach((a, i) => a.setAttribute('aria-current', String(i === n)));
-      links[n].scrollIntoView({ block: 'nearest' });
+      if (links[n]) links[n].scrollIntoView({ block: 'nearest' });
       counter.textContent = (n + 1) + '/' + slides.length;
       bar.style.width = ((n + 1) / slides.length * 100) + '%';
       const hash = '#' + (n + 1);
@@ -146,8 +146,9 @@
   }
   const narrow = matchMedia('(max-width: 1000px)');
   const menuShown = () => narrow.matches ? document.body.classList.contains('nav-open') : !document.body.classList.contains('nav-hidden');
-  const syncMenuBtn = () => btn('menu').setAttribute('aria-pressed', String(menuShown()));
+  const syncMenuBtn = () => { if (btn('menu')) btn('menu').setAttribute('aria-pressed', String(menuShown())); };
   function toggleMenu() {
+    if (!nav) return;
     document.body.classList.toggle(narrow.matches ? 'nav-open' : 'nav-hidden');
     syncMenuBtn();
   }
@@ -200,7 +201,7 @@
   btn('next').addEventListener('click', click(next));
   btn('notes').addEventListener('click', click(toggleNotes));
   btn('fullscreen').addEventListener('click', click(toggleFullscreen));
-  btn('menu').addEventListener('click', click(toggleMenu));
+  if (btn('menu')) btn('menu').addEventListener('click', click(toggleMenu));
   // На телефоне меню закрывается касанием по сцене
   document.querySelector('.main').addEventListener('click', e => {
     if (document.body.classList.contains('nav-open') && !e.target.closest('#menu')) {
@@ -208,6 +209,16 @@
       syncMenuBtn();
     }
   });
+
+  // Кнопки внизу видны, только пока двигают мышью: на проекторе ничего лишнего
+  let uiTimer = null;
+  const showUi = () => {
+    document.body.classList.add('ui');
+    clearTimeout(uiTimer);
+    uiTimer = setTimeout(() => document.body.classList.remove('ui'), 2200);
+  };
+  document.addEventListener('mousemove', showUi, { passive: true });
+  document.addEventListener('touchstart', showUi, { passive: true });
 
   // Пересчитать масштаб, когда меню открылось или закрылось (ширина сцены меняется плавно)
   new ResizeObserver(fit).observe(viewport);

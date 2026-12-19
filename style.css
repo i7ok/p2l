@@ -616,9 +616,9 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
 .coupon-old { display: flex; align-items: baseline; gap: 18px; margin-top: 16px; }
 .coupon-old s { font-size: 56px; font-weight: 750; color: #9a8fa8; text-decoration-thickness: 6px; text-decoration-color: #e5484d; }
 .coupon-old span { font-size: 22px; color: var(--muted); }
-.coupon-new { margin-top: 4px; font-size: 136px; font-weight: 800; letter-spacing: -.055em; line-height: 1; color: var(--violet); white-space: nowrap; }
+.coupon-new { margin-top: 4px; font-size: 128px; font-weight: 800; letter-spacing: -.055em; line-height: 1; color: var(--violet); white-space: nowrap; }
 .coupon-foot { margin-top: 22px; padding-top: 18px; border-top: 2px dashed var(--line); font-size: 21px; color: var(--muted); }
-.stamp { position: absolute; right: 54px; bottom: 96px; padding: 10px 26px; border: 6px solid #e5484d; border-radius: 14px; color: #e5484d; font-size: 44px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; transform: rotate(-14deg); mix-blend-mode: multiply; }
+.stamp { position: absolute; right: 34px; top: 112px; padding: 10px 26px; border: 6px solid #e5484d; border-radius: 14px; color: #e5484d; font-size: 44px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; transform: rotate(-14deg); mix-blend-mode: multiply; }
 .js .stamp { opacity: 0; transform: rotate(-14deg) scale(2.4); transition: opacity .25s ease, transform .35s cubic-bezier(.2, 1.6, .4, 1); }
 .js .stamp.on { opacity: .92; transform: rotate(-14deg) scale(1); }
 .burst { position: relative; width: 420px; height: 420px; margin: 0 auto; }
@@ -722,3 +722,68 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: rou
   html, body { height: auto; overflow: visible; display: block; }
   .side, .controls, .progress, .notes-panel { display: none !important; }
 }
+
+/* ================= Сценический вид: поверх базовых стилей =================
+   Шрифт Inter, мягкий фон у светлых слайдов, глубже фиолетовые слайды, плавная смена слайдов,
+   кнопки прячутся, пока мышь не двигается. Без меню слева (body.no-side). */
+body { font-family: "Inter", "Geist", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; font-feature-settings: "cv11", "ss03"; }
+body.no-side { display: block; }
+body.no-side .main { height: 100%; }
+.main { background: #ece4f7; }
+body:has(.theme-cover.active) .main { background: #3d0688; }
+.stage { box-shadow: none; }
+h1, h2 { letter-spacing: -.038em; }
+h3 { letter-spacing: -.015em; }
+
+/* Светлые слайды: два мягких свечения и точечная сетка в правом верхнем углу */
+.slide:not(.theme-cover) {
+  isolation: isolate;
+  background:
+    radial-gradient(1200px 760px at 104% -8%, rgba(122, 46, 224, .13), transparent 62%),
+    radial-gradient(1000px 700px at -6% 108%, rgba(96, 8, 196, .08), transparent 60%),
+    var(--paper);
+}
+.slide:not(.theme-cover)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(96, 8, 196, .16) 1.6px, transparent 1.8px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(900px 620px at 100% 0%, #000, transparent 70%);
+  mask-image: radial-gradient(900px 620px at 100% 0%, #000, transparent 70%);
+  pointer-events: none;
+}
+/* Фиолетовые слайды: глубже и с подсветкой */
+.theme-cover {
+  background:
+    radial-gradient(1000px 700px at 88% 8%, rgba(255, 255, 255, .16), transparent 60%),
+    radial-gradient(900px 700px at 6% 96%, rgba(255, 90, 200, .20), transparent 62%),
+    linear-gradient(133deg, #2d0367, #5507b6 55%, #7a12d0);
+}
+
+/* Смена слайдов: новый мягко въезжает */
+.slide.active { animation: slide-enter .6s var(--ease) both; }
+@keyframes slide-enter { from { opacity: 0; transform: translateX(46px); } }
+
+/* Надзаголовок с короткой чертой */
+.eyebrow { display: flex; align-items: center; gap: 16px; }
+.eyebrow::before { content: ""; flex: none; width: 44px; height: 4px; border-radius: 2px; background: currentColor; opacity: .8; }
+
+/* Карточки: тоньше рамка, глубже тень */
+.card, .benefit, .kpi, .stat, .skill, .measure, .pstep, .stage-card, .project, .actor, .stat, .task.before {
+  border-color: rgba(96, 8, 196, .10);
+  box-shadow: 0 1px 2px rgba(33, 21, 51, .05), 0 22px 44px -28px rgba(64, 8, 140, .42);
+}
+.benefit.main, .principle.main, .task.after, .chain.new, .core-box { box-shadow: 0 30px 60px -28px rgba(64, 8, 140, .75); }
+.punch { box-shadow: 0 22px 44px -30px rgba(64, 8, 140, .45); }
+
+/* Хром: номер и прогресс тише, кнопки появляются только при движении мыши */
+.counter { font-size: 22px; font-weight: 700; letter-spacing: .06em; color: var(--dim); }
+.stage:has(.theme-cover.active) .counter { color: rgba(255, 255, 255, .7); }
+.progress { height: 4px; background: rgba(96, 8, 196, .06); }
+.controls { opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .3s ease; }
+body.ui .controls, .controls:focus-within { opacity: 1; transform: none; }
+.ctrl-link { display: flex; align-items: center; height: 56px; padding: 0 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--violet); font-size: 20px; font-weight: 700; text-decoration: none; }
+.ctrl-link:hover { background: var(--violet-soft); }
+@media (prefers-reduced-motion: reduce) { .slide.active { animation: none; } }

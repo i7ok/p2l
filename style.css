@@ -829,3 +829,22 @@ body:has(.theme-cover.active) .progress i { background: #fff; }
 .stamp { font-size: 34px; letter-spacing: .08em; }
 .coupon-foot b { color: #e5484d; }
 .stamp { top: 120px; right: 40px; }
+
+/* ================= Переход фона: фиолетовый расходится кругом =================
+   Вход на фиолетовый слайд — круг вырастает из правого нижнего угла (оттуда же штриховка),
+   выход — круг стягивается обратно. Вместо простой смены прозрачности. */
+.main::after {
+  opacity: 1;
+  clip-path: circle(0 at 92% 96%);
+  transition: clip-path .95s cubic-bezier(.7, 0, .2, 1);
+}
+body:has(.theme-cover.active) .main::after { clip-path: circle(150vmax at 92% 96%); }
+/* штриховка и точки появляются, когда круг почти раскрылся */
+.viewport::after { transition: opacity .4s ease .55s, transform .9s var(--ease) .35s; transform: translate(12%, 12%); }
+body:has(.theme-cover.active) .viewport::after { transform: none; }
+.viewport::before { transition: opacity .5s ease .3s; }
+body:has(.theme-cover.active) .viewport::before { transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .main::after { transition: none; } }
+/* На фиолетовых слайдах содержимое появляется, когда круг уже накрыл экран — белый текст не попадает на светлый фон */
+.slide.theme-cover.active { animation-delay: .38s; }
+.slide.theme-cover.active [data-in] { animation-delay: calc(var(--i, 0) * 80ms + .44s); }
